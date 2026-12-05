@@ -36,7 +36,7 @@ h1{filter:url(#bleed-l)}
 .year{margin-top:18px!important;font-size:16px;letter-spacing:.7em;padding-left:.7em}
 .vol{margin-top:48px}
 .big{margin:0;font-size:28px;letter-spacing:.06em}
-.contents{margin-top:14px;font-size:14px;line-height:2;max-width:560px}
+.contents{margin-top:14px;font-size:14px;line-height:2;max-width:700px}
 .contents a{text-decoration:none;padding:4px 2px;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 4px)/0 1px no-repeat;transition:background-size .35s var(--ease),color .25s}
 .contents a:hover{background-size:100% 1px}
 .contents span{margin:0 .35em;color:var(--soft)}
