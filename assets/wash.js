@@ -1,7 +1,7 @@
 /* Watercolour splats on the paper. Nothing lands: each one blooms through the sheet from a faint
    wet stain, its uneven front creeping outward along the fingers to the drops and mist, while the
-   colour deepens and sharpens. It holds, then white specks eat it away. About 8.5 s each, many
-   at once, mostly in empty space, and they scroll with the paper.
+   colour deepens and sharpens. It holds, then white specks eat it away. About 8.5 s each, a handful
+   at once, over text as well as empty space, and they scroll with the paper.
    The splats are a mask over the painting. */
 (() => {
   const cv = document.getElementById('wash');
@@ -261,7 +261,7 @@
       let x, y;
       if (near && i < 25) { const a = rnd() * 6.283, dd = (near.r + r) * (1.0 + rnd() * 0.6); x = near.x + Math.cos(a) * dd; y = near.y - scrollY + Math.sin(a) * dd; }
       else { x = -r * 0.4 + rnd() * (W + r * 0.8); y = r * 0.3 + rnd() * (H - r * 0.6); }
-      if (onText(x, y, r * 1.15, boxes) > 0.33) continue;     // may touch text, never mostly cover it
+      if (onText(x, y, r * 1.15, boxes) > 0.6) continue;      // may cover text, never all of it
       if (blots.some(p => Math.hypot(p.x - x, p.y - scrollY - y) < (p.r + r) * 1.1)) continue;
       return { x, y: y + scrollY, r };
     }
@@ -269,11 +269,11 @@
   }
   function loop() {
     const onScreen = blots.filter(p => { const vy = p.y - scrollY; return vy > -p.r * 2 && vy < H + p.r * 2; }).length;
-    if (!document.hidden && ready && onScreen < 8) {
+    if (!document.hidden && ready && onScreen < (W < 700 ? 3 : 5)) {
       const at = place();
       if (at) { blots.push({ ...at, rot: rnd() * 6.3, k: kinds[Math.floor(rnd() * kinds.length)], t: performance.now() }); kick(); }
     }
-    setTimeout(loop, reduce ? 5000 : 420 + rnd() * 700);
+    setTimeout(loop, reduce ? 5000 : 900 + rnd() * 900);
   }
 
   addEventListener('resize', () => { size(); kick(); });
