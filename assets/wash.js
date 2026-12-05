@@ -1,6 +1,6 @@
 /* Watercolour splats on the paper. Nothing lands: each one blooms through the sheet from a faint
    wet stain, its uneven front creeping outward along the fingers to the drops and mist, while the
-   colour deepens and sharpens. It holds, then white specks eat it away. About 8.5 s each, a few
+   colour deepens and sharpens. It holds, then white specks eat it away. About 8.5 s each, one or two
    at once, over text as well as empty space, and they scroll with the paper.
    The splats are a mask over the painting. */
 (() => {
@@ -39,9 +39,15 @@
     // luminous watercolour: lift the shadows (screen) and enrich the colour
     try {
       const d = actx.getImageData(0, 0, art.width, art.height), a = d.data;
-      const sr = 88 / 255, sg = 88 / 255, sb = 88 / 255, k = 1.8;
+      // a dark painting is opened up first (gamma toward an average of 0.42), then lifted less
+      let sum = 0, cnt = 0;
+      for (let i = 0; i < a.length; i += 4 * 97) { sum += a[i] + a[i + 1] + a[i + 2]; cnt += 3; }
+      const mean = Math.max(0.02, sum / cnt / 255), gm = Math.max(0.35, Math.min(1, Math.log(0.42) / Math.log(mean)));
+      const t = (gm - 0.35) / 0.65, lift = (50 + 38 * t) / 255, k = 2 - 0.2 * t;
+      const sr = lift, sg = lift, sb = lift, LUT = new Float32Array(256);
+      for (let v = 0; v < 256; v++) LUT[v] = Math.pow(v / 255, gm);
       for (let i = 0; i < a.length; i += 4) {
-        let r = a[i] / 255, g = a[i + 1] / 255, b = a[i + 2] / 255;
+        let r = LUT[a[i]], g = LUT[a[i + 1]], b = LUT[a[i + 2]];
         r = 1 - (1 - r) * (1 - sr); g = 1 - (1 - g) * (1 - sg); b = 1 - (1 - b) * (1 - sb);
         const l = (r + g + b) / 3;
         a[i] = Math.min(255, Math.max(0, (l + (r - l) * k) * 255));
@@ -269,11 +275,11 @@
   }
   function loop() {
     const onScreen = blots.filter(p => { const vy = p.y - scrollY; return vy > -p.r * 2 && vy < H + p.r * 2; }).length;
-    if (!document.hidden && ready && onScreen < (W < 700 ? 2 : 3)) {
+    if (!document.hidden && ready && onScreen < (W < 700 ? 1 : 2)) {
       const at = place();
       if (at) { blots.push({ ...at, rot: rnd() * 6.3, k: kinds[Math.floor(rnd() * kinds.length)], t: performance.now() }); kick(); }
     }
-    setTimeout(loop, reduce ? 5000 : 1600 + rnd() * 1600);
+    setTimeout(loop, reduce ? 6000 : 4500 + rnd() * 2500);
   }
 
   addEventListener('resize', () => { size(); kick(); });
