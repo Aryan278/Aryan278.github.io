@@ -5,10 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Viteza · Aryan Kumar</title>
 <meta name="description" content="R&amp;D and CAD engineer for our F1 in Schools team: CFD, simulation and car design. Placed 14th nationally.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Viteza · Aryan Kumar">
+<meta property="og:description" content="R&amp;D and CAD engineer for our F1 in Schools team: CFD, simulation and car design. Placed 14th nationally.">
+<meta property="og:url" content="https://aryan278.github.io/work/viteza/">
+<meta property="og:image" content="https://aryan278.github.io/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f2eee4">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="strike">
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -30,27 +42,35 @@
       <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="5" result="n"/>
       <feDisplacementMap in="m" in2="n" scale="3.3" xChannelSelector="R" yChannelSelector="G"/>
     </filter>
+    <filter id="stampink" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="11" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 1.75" result="m"/>
+      <feComposite in="SourceGraphic" in2="m" operator="in" result="t"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="4" result="w"/>
+      <feDisplacementMap in="t" in2="w" scale="2.5"/>
+    </filter>
   </defs>
 </svg>
-<canvas id="wash" aria-hidden="true" data-src="../../assets/painting.jpg"></canvas>
+<canvas id="wash" aria-hidden="true" data-src="../../assets/painting-2.jpg"></canvas>
 
 <div class="record detail">
-  <nav class="sec back"><a href="../../#record"><svg class="arr lead" viewBox="0 0 12 10" aria-hidden="true"><path d="M11 5 H1.5 M5 1.5 L1.5 5 L5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Aryan Kumar</a></nav>
-  <header class="sec">
-    <p class="kicker">Engineering · STEM Racing</p>
+  <nav class="sec back"><a href="../../#work"><svg class="arr lead prv" viewBox="0 0 12 10" aria-hidden="true"><path d="M11 5 H1.5 M5 1.5 L1.5 5 L5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Aryan Kumar</a></nav>
+  <header class="sec rv">
+    <p class="kicker">Engineering · STEM Racing (F1 in Schools)</p>
     <h1 class="strike-l">Viteza</h1>
     <p class="lede">Our STEM Racing (F1 in Schools) team. I handle the physics, simulation and CAD for the car.</p>
-    <p class="links"><a href="https://www.stemracing.com/" target="_blank" rel="noopener">STEM Racing<svg class="arr" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 9 L9 1 M2.6 1 H9 V7.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+    <p class="links"><a href="https://www.stemracing.com/" target="_blank" rel="noopener">STEM Racing<svg class="arr ext" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 9 L9 1 M2.6 1 H9 V7.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
   </header>
-  <section class="sec"><dl class="facts"><div><dt>Role</dt><dd>R&amp;D and CAD engineer since June 2024</dd></div><div><dt>Work</dt><dd>CFD, CAD and car design</dd></div><div><dt>Also</dt><dd>Recruitment and technical mentorship of incoming members</dd></div><div><dt>Result</dt><dd>Placed 14th nationally, out of 500+ teams</dd></div></dl></section>
+  <section class="sec rv"><dl class="facts"><div><dt>Role</dt><dd>R&amp;D and CAD engineer since June 2024</dd></div><div><dt>Work</dt><dd>CFD, CAD and car design</dd></div><div><dt>Also</dt><dd>Recruitment and technical mentorship of incoming members</dd></div><div><dt>Result</dt><dd>Placed 14th nationally, out of 500+ teams</dd></div></dl></section>
   
   <nav class="sec pager" aria-label="More work">
-    <a href="../hackathons/"><svg class="arr lead" viewBox="0 0 12 10" aria-hidden="true"><path d="M11 5 H1.5 M5 1.5 L1.5 5 L5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Hackathons</a>
-    <a href="../litter-app/">Community litter app<svg class="arr" viewBox="0 0 12 10" aria-hidden="true"><path d="M1 5 H10.5 M7 1.5 L10.5 5 L7 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a href="../cygna/"><svg class="arr lead prv" viewBox="0 0 12 10" aria-hidden="true"><path d="M11 5 H1.5 M5 1.5 L1.5 5 L5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Cygna Space Society</a>
+    <a href="../freelance-cad/">Freelance CAD &amp; 3D design<svg class="arr nxt" viewBox="0 0 12 10" aria-hidden="true"><path d="M1 5 H10.5 M7 1.5 L10.5 5 L7 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </nav>
-  <footer class="sec foot"><span>Aryan Kumar · Gurgaon, India</span><span><a href="../../">Home</a></span></footer>
+  <footer class="sec foot"><span>Aryan Kumar · Gurgaon, India</span><span><a href="mailto:aryankumar.dx@gmail.com">aryankumar.dx@gmail.com</a></span></footer>
 </div>
 <div class="grain" aria-hidden="true"></div>
 <script src="../../assets/wash.js" defer></script>
+<script src="../../assets/site.js" defer></script>
 </body>
 </html>
