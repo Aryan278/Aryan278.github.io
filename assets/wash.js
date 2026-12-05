@@ -1,7 +1,8 @@
-/* Watercolour splats, after the wet-in-wet reference: a crisp, frilly splat lands with a fine
-   spray, then melts outward into a soft round bloom with a darker rim; blooms overlap and layer;
-   finally white specks eat the colour away. The splats are a mask over the painting.
-   Each lasts about 4 s and lands only in empty margins, never under text. */
+/* Watercolour splats on the paper. Each lands as an irregular, frilled body with tapered fingers
+   ending in bulbs (some broken off into droplets), teardrop drops, chains of shrinking drops, tiny
+   secondary splats and a fine mist; it soaks in a little, holds, then white specks eat it away.
+   About 8 s each, several at once, only in empty space, and they scroll with the paper.
+   The splats are a mask over the painting. */
 (() => {
   const cv = document.getElementById('wash');
   if (!cv) return;
@@ -47,8 +48,8 @@
     } catch (e) {}
   }
 
-  // one splat, thrown at an angle: an irregular elongated body with lobes and drag streaks off one
-  // side, spray flung mostly the same way. Baked crisp (impact) and softened (as it soaks in).
+  // one splat: an irregular body with lobes, with only a slight lean. Baked crisp (as it lands)
+  // and softened (as it soaks in).
   function splat() {
     const dir = rnd() * 6.283, el = 1.05 + rnd() * 0.25;
     const shapes = [];
@@ -70,36 +71,65 @@
       const a = dir + (rnd() - 0.5) * 4.2, d = R * (0.5 + rnd() * 0.6), r = R * (0.2 + rnd() * 0.32);
       blob(Math.cos(a) * d, Math.sin(a) * d, r, 0.7, 1 + rnd() * 0.6, a);
     }
-    // drag streaks: thin tapering lines thrown forward, ending in a droplet
-    const streaks = [];
-    for (let i = 0, m = Math.floor(rnd() * 3); i < m; i++) {
-      const a = rnd() * 6.283, l = R * (0.5 + rnd() * 0.8), w = 1.2 + rnd() * 2.6;
-      streaks.push([a, l, w]);
+    // fingers: tapered extensions from the body ending in a bulb; some break off into a droplet
+    const fingers = [];
+    for (let i = 0, m = 9 + Math.floor(rnd() * 9); i < m; i++) {
+      const a = rnd() < 0.35 ? dir + (rnd() - 0.5) * 2.2 : rnd() * 6.283;
+      fingers.push({ a, len: R * (0.25 + Math.pow(rnd(), 1.4) * 0.85), wb: 3 + rnd() * 7, wt: 0.9 + rnd() * 1.6,
+        bulb: 1.5 + rnd() * 1.4, curve: (rnd() - 0.5) * 0.25, broken: rnd() < 0.3 });
     }
-    // spray: most of it flung the same way, some all around
-    const spray = [];
-    for (let i = 0, m = 70 + Math.floor(rnd() * 70); i < m; i++) {
-      const fwd = rnd() < 0.4, a = fwd ? dir + (rnd() - 0.5) * 2.4 : rnd() * 6.283;
-      const d = R * (fwd ? 1.1 + Math.pow(rnd(), 1.4) * 1.2 : 1.05 + Math.pow(rnd(), 1.6) * 0.95);
-      spray.push([a, d, 0.5 + Math.pow(rnd(), 2.6) * (fwd ? 4.5 : 3), 0.45 + rnd() * 0.5, 0.6 + rnd() * 0.7]);
+    // drops: teardrops pointing away from the centre, chains of shrinking drops, tiny splats, mist
+    const drops = [];
+    for (let i = 0, m = 30 + Math.floor(rnd() * 22); i < m; i++) {
+      const a = rnd() < 0.4 ? dir + (rnd() - 0.5) * 2.4 : rnd() * 6.283;
+      drops.push([a, R * (1.12 + Math.pow(rnd(), 1.5) * 1.4), 1.2 + Math.pow(rnd(), 2) * 5.5, 0.75 + rnd() * 0.25]);
     }
+    for (let k = 0, m = 3 + Math.floor(rnd() * 4); k < m; k++) {
+      const a = rnd() * 6.283, n = 3 + Math.floor(rnd() * 5), r0 = 2.4 + rnd() * 3.2;
+      let d = R * (1.05 + rnd() * 0.25);
+      for (let j = 0; j < n; j++) { const r = r0 * Math.pow(0.78, j); d += r * 2 + 3 + rnd() * 5; drops.push([a + (rnd() - 0.5) * 0.04, d, r, 0.9]); }
+    }
+    const minis = [];
+    for (let i = 0, m = 2 + Math.floor(rnd() * 3); i < m; i++) {
+      const a = rnd() * 6.283, d = R * (1.35 + rnd() * 0.9), r = R * (0.06 + rnd() * 0.1);
+      minis.push([Math.cos(a) * d, Math.sin(a) * d, r]);
+    }
+    const mist = [];
+    for (let i = 0, m = 110 + Math.floor(rnd() * 90); i < m; i++) {
+      const a = rnd() * 6.283; mist.push([a, R * (1.05 + Math.pow(rnd(), 1.2) * 1.75), 0.35 + rnd() * 0.9, 0.3 + rnd() * 0.5]);
+    }
+    for (const [x, y, r] of minis) blob(x, y, r, 1.2, 1 + rnd() * 0.3, rnd() * 6.283);
     const ink = (g, k) => {
+      const X = v => S / 2 * k + v * k;
       g.fillStyle = '#fff';
-      for (const pts of shapes) { g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(S / 2 * k + x * k, S / 2 * k + y * k) : g.moveTo(S / 2 * k + x * k, S / 2 * k + y * k)); g.closePath(); g.fill(); }
-      g.strokeStyle = '#fff'; g.lineCap = 'round';
-      for (const [a, l, w] of streaks) {
-        for (let j = 0; j < 6; j++) {
-          const d0 = R * 0.7 + l * j / 6, d1 = R * 0.7 + l * (j + 1) / 6;
-          g.lineWidth = Math.max(0.6, w * (1 - j / 6)) * k;
-          g.beginPath(); g.moveTo(S / 2 * k + Math.cos(a) * d0 * k, S / 2 * k + Math.sin(a) * d0 * k); g.lineTo(S / 2 * k + Math.cos(a) * d1 * k, S / 2 * k + Math.sin(a) * d1 * k); g.stroke();
+      for (const pts of shapes) { g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(X(x), X(y)) : g.moveTo(X(x), X(y))); g.closePath(); g.fill(); }
+      for (const f of fingers) {
+        const r0 = R * 0.78, r1 = R * 0.95 + f.len, steps = 10, L = [], Rt = [];
+        for (let j = 0; j <= steps; j++) {
+          const u = j / steps, rr = r0 + (r1 - r0) * u, a = f.a + f.curve * u * u, w = (f.wb + (f.wt - f.wb) * Math.pow(u, 0.7)) / 2;
+          const cx = Math.cos(a) * rr, cy = Math.sin(a) * rr, nx = -Math.sin(a), ny = Math.cos(a);
+          L.push([cx + nx * w, cy + ny * w]); Rt.push([cx - nx * w, cy - ny * w]);
         }
-        g.beginPath(); g.ellipse(S / 2 * k + Math.cos(a) * (R * 0.75 + l) * k, S / 2 * k + Math.sin(a) * (R * 0.75 + l) * k, w * 1.6 * k, w * 1.1 * k, a, 0, 6.3); g.fill();
+        const end = f.broken ? Math.floor(steps * 0.6) : steps;
+        g.beginPath();
+        L.slice(0, end + 1).forEach(([x, y], i) => i ? g.lineTo(X(x), X(y)) : g.moveTo(X(x), X(y)));
+        Rt.slice(0, end + 1).reverse().forEach(([x, y]) => g.lineTo(X(x), X(y)));
+        g.closePath(); g.fill();
+        const a = f.a + f.curve, tip = f.broken ? r1 + 6 : r1, br = f.wt * f.bulb;
+        g.beginPath(); g.ellipse(X(Math.cos(a) * tip), X(Math.sin(a) * tip), br * 1.25 * k, br * k, a, 0, 6.3); g.fill();
       }
     };
     const crisp = document.createElement('canvas'); crisp.width = crisp.height = S;
     const g = crisp.getContext('2d');
     ink(g, 1);
-    for (const [a, d, r, al] of spray) { g.globalAlpha = al; g.beginPath(); g.ellipse(S / 2 + Math.cos(a) * d, S / 2 + Math.sin(a) * d, r * 1.3, r, a, 0, 6.3); g.fill(); }
+    g.fillStyle = '#fff';
+    for (const [a, d, r, al] of drops) {           // teardrop: round head, tail toward the splat
+      const x = S / 2 + Math.cos(a) * d, y = S / 2 + Math.sin(a) * d, tx = x - Math.cos(a) * r * 2.2, ty = y - Math.sin(a) * r * 2.2;
+      g.globalAlpha = al;
+      g.beginPath(); g.arc(x, y, r, a - Math.PI / 2, a + Math.PI / 2); g.lineTo(tx, ty); g.closePath(); g.fill();
+      g.beginPath(); g.arc(x, y, r, 0, 6.3); g.fill();
+    }
+    for (const [a, d, r, al] of mist) { g.globalAlpha = al; g.beginPath(); g.arc(S / 2 + Math.cos(a) * d, S / 2 + Math.sin(a) * d, r, 0, 6.3); g.fill(); }
     g.globalAlpha = 1;
     // uneven pigment inside, lighter in patches
     g.globalCompositeOperation = 'destination-out';
@@ -118,7 +148,7 @@
     const eat = document.createElement('canvas'); eat.width = eat.height = S;
     const eg = eat.getContext('2d'); eg.fillStyle = '#000';
     for (let i = 0; i < 1100; i++) { const a = rnd() * 6.283, d = Math.sqrt(rnd()) * R * 3, rr = 0.6 + Math.pow(rnd(), 2) * 4.5; eg.globalAlpha = 0.4 + rnd() * 0.6; eg.beginPath(); eg.arc(S / 2 + Math.cos(a) * d, S / 2 + Math.sin(a) * d, rr, 0, 6.3); eg.fill(); }
-    return { crisp, soft, eat, spray };
+    return { crisp, soft, eat };
   }
   const kinds = Array.from({ length: 8 }, splat);
 
@@ -166,27 +196,31 @@
     document.querySelectorAll(TEXT).forEach(el => {
       const b = el.getBoundingClientRect();
       if (b.bottom < -40 || b.top > H + 40 || !b.width) return;
-      out.push([b.left - 16, b.top - 16, b.right + 16, b.bottom + 16]);
+      out.push([b.left - 4, b.top - 4, b.right + 4, b.bottom + 4]);
     });
     return out;
   }
+  // share of a splat's body (sampled on a disc) that would sit on text
+  const DISC = Array.from({ length: 37 }, (_, i) => { const a = i * 2.39996, d = Math.sqrt((i + 0.5) / 37); return [Math.cos(a) * d, Math.sin(a) * d]; });
+  const onText = (x, y, r, boxes) => DISC.filter(([u, v]) => { const px = x + u * r, py = y + v * r; return boxes.some(b => px > b[0] && px < b[2] && py > b[1] && py < b[3]); }).length / DISC.length;
   const overlap = (x, y, r, bx) => { const cx = Math.max(bx[0], Math.min(x, bx[2])), cy = Math.max(bx[1], Math.min(y, bx[3])); return Math.hypot(x - cx, y - cy) < r; };
   function place() {
     const sz = Math.max(0.5, Math.min(1, Math.min(W, H) / 820));
-    const boxes = textBoxes(), near = blots.length && rnd() < 0.4 ? blots[blots.length - 1] : null;
+    const boxes = textBoxes(), last = blots[blots.length - 1], near = last && rnd() < 0.4 && Math.abs(last.y - scrollY - H / 2) < H ? last : null;
     for (let i = 0; i < 50; i++) {
-      const r = sz * (26 + rnd() * 50), reach = r * 2.7;
+      const r = sz * (48 + rnd() * 76);
       let x, y;
       if (near && i < 25) { const a = rnd() * 6.283, dd = (near.r + r) * (1.0 + rnd() * 0.6); x = near.x + Math.cos(a) * dd; y = near.y - scrollY + Math.sin(a) * dd; }
       else { x = -r * 0.4 + rnd() * (W + r * 0.8); y = r * 0.3 + rnd() * (H - r * 0.6); }
-      if (boxes.some(b => overlap(x, y, reach, b))) continue;
+      if (onText(x, y, r * 1.15, boxes) > 0.33) continue;     // may touch text, never mostly cover it
       if (blots.some(p => Math.hypot(p.x - x, p.y - scrollY - y) < (p.r + r) * 1.1)) continue;
       return { x, y: y + scrollY, r };
     }
     return null;
   }
   function loop() {
-    if (!document.hidden && ready && blots.length < 9) {
+    const onScreen = blots.filter(p => { const vy = p.y - scrollY; return vy > -p.r * 2 && vy < H + p.r * 2; }).length;
+    if (!document.hidden && ready && onScreen < 8) {
       const at = place();
       if (at) { blots.push({ ...at, rot: rnd() * 6.3, k: kinds[Math.floor(rnd() * kinds.length)], t: performance.now() }); kick(); }
     }
