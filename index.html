@@ -4,43 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aryan Kumar · Portfolio</title>
-<meta name="description" content="Aryan Kumar, portfolio. Volume One, 2026. Gurgaon, India.">
+<meta name="description" content="Aryan Kumar: quantum computing research, Green Groove, space settlement design and more. Volume One, 2026.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
-<link rel="preload" href="assets/painting.jpg" as="image">
-<style>
-/* Printed on paper: ivory sheet, typewriter ink that bleeds and grains into the fibres,
-   soft window light on top, and watercolour splashes that uncover a painting under the paper. */
-html,body{margin:0;background:#f2eee4}
-body{min-height:100svh;overflow-x:clip}
-.paper{position:relative;min-height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:96px 20px 140px;box-sizing:border-box;text-align:center;color:#3d3934;font-family:'Special Elite','Courier New',monospace;font-weight:400;background:#f2eee4 url(assets/paper.jpg) repeat;background-size:512px}
-.strike{text-shadow:0.45px 0 0 currentColor,0 0.35px 0 currentColor}
-.strike-l{text-shadow:1px 0 0 currentColor,0 0.8px 0 currentColor}
-.ink{position:relative;z-index:3;color:#3d3934;mix-blend-mode:multiply;filter:url(#bleed-s)}
-.ink h1{filter:url(#bleed-l)}
-#wash{position:fixed;inset:0;width:100vw;height:100vh;z-index:2;pointer-events:none;mix-blend-mode:multiply}
-.light{position:absolute;inset:0;pointer-events:none;z-index:4}
-.window{position:absolute;inset:-14px;width:calc(100% + 28px);height:calc(100% + 28px);object-fit:cover;object-position:center;z-index:5;pointer-events:none;mix-blend-mode:multiply;transform-origin:100% 50%;transform:scale(1.25);animation:drift 16s ease-in-out infinite alternate}
-@keyframes drift{0%{transform:scale(1.25) translate(0,0) rotate(0deg);opacity:.92}50%{opacity:1}100%{transform:scale(1.25) translate(-7px,3px) rotate(.2deg);opacity:.88}}
-@media (prefers-reduced-motion:reduce){.window{animation:none}}
-.grain{position:fixed;inset:0;pointer-events:none;z-index:6;background:url(assets/grain.png) repeat;background-size:256px;mix-blend-mode:overlay;opacity:.13}
-a{color:inherit;text-decoration:none}
-a:hover{color:#2c6c42}
-a:focus-visible{outline:2px solid #2c6c42;outline-offset:6px}
-main p{margin:0}
-.meta{font-size:16px;line-height:1.95;letter-spacing:.02em}
-.meta img{height:18.4px;width:auto;vertical-align:-7.2px}
-.meta svg{width:10px;height:10px;margin-left:7px;vertical-align:.5px;overflow:visible}
-h1{margin:22px 0 0;font-weight:400;font-size:clamp(36px,6.2vw,88px);line-height:1.05;letter-spacing:.08em;padding-left:.08em}
-.year{margin-top:18px!important;font-size:16px;letter-spacing:.7em;padding-left:.7em}
-.big{margin:52px 0 0;font-size:28px;letter-spacing:.06em}
-.down{position:absolute;z-index:3;bottom:36px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:12px;font-size:14px;padding:8px 12px;white-space:nowrap}
-.down i{display:block;width:1.5px;height:52px;background:linear-gradient(currentColor,rgba(61,57,52,0))}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-</style>
+<link rel="stylesheet" href="assets/site.css">
 </head>
-<body>
+<body class="strike">
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
   <defs>
     <filter id="bleed-s" x="-3%" y="-10%" width="106%" height="120%">
@@ -50,6 +20,11 @@ h1{margin:22px 0 0;font-weight:400;font-size:clamp(36px,6.2vw,88px);line-height:
       <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.42 0 0 0 0.74" result="ga"/>
       <feComposite in="d" in2="ga" operator="in"/>
     </filter>
+    <filter id="bleed-m" x="-3%" y="-10%" width="106%" height="120%">
+      <feMorphology operator="dilate" radius="0.3" result="m"/>
+      <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="3" seed="5" result="n"/>
+      <feDisplacementMap in="m" in2="n" scale="1.6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
     <filter id="bleed-l" x="-3%" y="-10%" width="106%" height="120%">
       <feMorphology operator="dilate" radius="0.6" result="m"/>
       <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="5" result="n"/>
@@ -57,161 +32,60 @@ h1{margin:22px 0 0;font-weight:400;font-size:clamp(36px,6.2vw,88px);line-height:
     </filter>
   </defs>
 </svg>
+<canvas id="wash" aria-hidden="true" data-src="assets/painting.jpg"></canvas>
 
-<div class="paper strike">
-  <canvas id="wash" aria-hidden="true"></canvas>
-
-  <main class="ink">
-    <p class="meta">Portfolio · 2026<br><a href="#resume" aria-label="स्ववृत्त, Resume PDF"><img src="assets/svavritt.svg" alt=""> · Resume PDF<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 9 L9 1 M2.6 1 H9 V7.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><br>Gurgaon · India</p>
+<div class="paper">
+  <main class="ink cover">
+    <p class="meta">Portfolio · 2026<br><a href="https://www.linkedin.com/in/0aryan-kumar0/" target="_blank" rel="noopener" aria-label="स्ववृत्त, Resume PDF"><img src="assets/svavritt.svg" alt=""> · Resume PDF<svg class="arr" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 9 L9 1 M2.6 1 H9 V7.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><br>Gurgaon · India</p>
     <h1 class="strike-l">Aryan Kumar.</h1>
     <p class="year">2026</p>
   </main>
   <p class="ink big strike-l">Volume One</p>
-
   <div class="light" aria-hidden="true" style="background:linear-gradient(118deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.14) 22%,rgba(0,0,0,.035) 41%,rgba(255,255,255,.1) 63%,rgba(0,0,0,.045) 86%);mix-blend-mode:soft-light"></div>
   <div class="light" aria-hidden="true" style="background:radial-gradient(ellipse 65% 70% at 74% 26%,rgba(255,238,206,.55),rgba(255,238,206,0) 62%);mix-blend-mode:soft-light"></div>
   <div class="light" aria-hidden="true" style="background:radial-gradient(ellipse 115% 105% at 70% 30%,rgba(0,0,0,0) 48%,rgba(74,62,44,.11) 100%);mix-blend-mode:multiply"></div>
-
-  <img class="window" src="assets/window.webp" alt="" aria-hidden="true">
-
   <a class="ink down" href="#record"><span>Scroll to read the record</span><i aria-hidden="true"></i></a>
 </div>
+
+<div class="record" id="record">
+  <section class="sec intro">
+    <p>I like to think creatively and from several sides at once: taking ordinary subjects and small details and working on them until they are right. Through trial and error, I've found I'm most interested in how technology can complement science to solve real, everyday problems.</p>
+    <p>I'm a student at Amity International School, Gurugram, class of 2027. I'll help pioneer fault-tolerant quantum computation, and run and sell useful startups as a side hustle.</p>
+  </section>
+
+  <section class="sec" aria-labelledby="h-sel">
+    <h2 id="h-sel">Selected work</h2>
+    <ul class="rows"><li class="row"><div><a class="t" href="work/zne-paper/">When Can Zero-Noise Extrapolation Be Trusted?</a><p>Sole-author quantum computing paper on arXiv, under journal review. IAPT Best Paper; IRIS national finalist.</p></div><p class="go"><a href="work/zne-paper/">Case study<svg class="arr" viewBox="0 0 12 10" aria-hidden="true"><path d="M1 5 H10.5 M7 1.5 L10.5 5 L7 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a> · <a href="https://arxiv.org/abs/2610.28705" target="_blank" rel="noopener">arXiv<svg class="arr" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 9 L9 1 M2.6 1 H9 V7.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p></li><li class="row"><div><a class="t" href="work/green-groove/">Green Groove</a><p>Checkout-free shopping: RFID wristbands, sensor shelves, a live cart. NCERT PRAYAAS grant, mentored through IIT Delhi.</p></div><p class="go"><a href="work/green-groove/">Case study<svg class="arr" viewBox="0 0 12 10" aria-hidden="true"><path d="M1 5 H10.5 M7 1.5 L10.5 5 L7 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a> · <a href="https://sushxnthd.github.io/greengroove/" target="_blank" rel="noopener">Project<svg class="arr" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 9 L9 1 M2.6 1 H9 V7.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p></li><li class="row"><div><a class="t" href="work/space-settlement/">Space settlement design</a><p>Head of Engineering at Cygna. INSSDC winners, Asian regional runners-up, ISSDC qualifiers.</p></div><p class="go"><a href="work/space-settlement/">Case study<svg class="arr" viewBox="0 0 12 10" aria-hidden="true"><path d="M1 5 H10.5 M7 1.5 L10.5 5 L7 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p></li></ul>
+  </section>
+
+  <section class="sec" aria-labelledby="h-more">
+    <h2 id="h-more">Everything else</h2>
+    <ul class="rows"><li class="row"><div><a class="t" href="work/quantum-programs/">Quantum programs &amp; competitions</a><p>13th of 1,652 teams at QHack. Silver Honour, Global Quantum Mechanics Challenge. Qiskit, Stanford, CERN BL4S.</p></div><p class="go"><a href="work/quantum-programs/" aria-label="Quantum programs &amp; competitions, details"><svg class="arr" viewBox="0 0 12 10" aria-hidden="true"><path d="M1 5 H10.5 M7 1.5 L10.5 5 L7 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p></li><li class="row"><div><a class="t" href="work/hackathons/">Hackathons</a><p>Exun ’24 Game Dev runner-up, Flamingo ’24 runners-up, Vasudha ’24 and ’25 winners.</p></div><p class="go"><a href="work/hackathons/" aria-label="Hackathons, details"><svg class="arr" viewBox="0 0 12 10" aria-hidden="true"><path d="M1 5 H10.5 M7 1.5 L10.5 5 L7 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p></li><li class="row"><div><a class="t" href="work/viteza/">Viteza · F1 in Schools</a><p>R&amp;D and CAD engineer for our F1 in Schools team: CFD, simulation and car design. Placed 14th nationally.</p></div><p class="go"><a href="work/viteza/" aria-label="Viteza · F1 in Schools, details"><svg class="arr" viewBox="0 0 12 10" aria-hidden="true"><path d="M1 5 H10.5 M7 1.5 L10.5 5 L7 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p></li><li class="row"><div><a class="t" href="work/litter-app/">Community litter app</a><p>Litter drop points for housing societies; residents earn points for photographed drop-offs. Built with GFI.</p></div><p class="go"><a href="work/litter-app/" aria-label="Community litter app, details"><svg class="arr" viewBox="0 0 12 10" aria-hidden="true"><path d="M1 5 H10.5 M7 1.5 L10.5 5 L7 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p></li><li class="row"><div><a class="t" href="work/freelance-cad/">Freelance CAD &amp; 3D design</a><p>3D models, renders and CAD for paying clients and Roblox game creators. About $350 so far.</p></div><p class="go"><a href="work/freelance-cad/" aria-label="Freelance CAD &amp; 3D design, details"><svg class="arr" viewBox="0 0 12 10" aria-hidden="true"><path d="M1 5 H10.5 M7 1.5 L10.5 5 L7 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p></li><li class="row"><div><a class="t" href="work/basketball/">Basketball, U-19 captain</a><p>Captain of the U-19 team. 1st in the all-India Amity Interschool League.</p></div><p class="go"><a href="work/basketball/" aria-label="Basketball, U-19 captain, details"><svg class="arr" viewBox="0 0 12 10" aria-hidden="true"><path d="M1 5 H10.5 M7 1.5 L10.5 5 L7 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p></li><li class="row"><div><a class="t" href="work/teaching/">Teaching children</a><p>Teaching children from underprivileged families since grade 9; a weekly village program with my family.</p></div><p class="go"><a href="work/teaching/" aria-label="Teaching children, details"><svg class="arr" viewBox="0 0 12 10" aria-hidden="true"><path d="M1 5 H10.5 M7 1.5 L10.5 5 L7 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p></li></ul>
+  </section>
+
+  <section class="sec" aria-labelledby="h-hon">
+    <h2 id="h-hon">Honours</h2>
+    <ul class="leaders"><li><a href="work/zne-paper/"><span>IAPT Best Paper Award</span><span class="dots" aria-hidden="true"></span><span class="v">National · grade 12</span></a></li><li><a href="work/zne-paper/"><span>IRIS National Fair 2026</span><span class="dots" aria-hidden="true"></span><span class="v">National finalist, Physics</span></a></li><li><a href="work/quantum-programs/"><span>Global Quantum Mechanics Challenge</span><span class="dots" aria-hidden="true"></span><span class="v">Silver Honour · top 15 of 4,500</span></a></li><li><a href="work/quantum-programs/"><span>QHack</span><span class="dots" aria-hidden="true"></span><span class="v">13th of 1,652 teams</span></a></li><li><a href="work/green-groove/"><span>NCERT PRAYAAS</span><span class="dots" aria-hidden="true"></span><span class="v">Research grant, Rs. 50,000</span></a></li><li><a href="work/space-settlement/"><span>Space settlement design</span><span class="dots" aria-hidden="true"></span><span class="v">INSSDC winners · Asian regional runners-up</span></a></li><li><a href="work/hackathons/"><span>Exun 2024</span><span class="dots" aria-hidden="true"></span><span class="v">Game Dev runner-up</span></a></li><li><a href="work/hackathons/"><span>Vasudha</span><span class="dots" aria-hidden="true"></span><span class="v">Winners, 2024 and 2025</span></a></li></ul>
+  </section>
+
+  <section class="sec" aria-labelledby="h-log">
+    <h2 id="h-log">Record</h2>
+    <ul class="log"><li><span class="d">02 Dec 2026</span><span><a href="work/zne-paper/">Revised the zero-noise extrapolation paper on arXiv (v2).</a></span></li><li><span class="d">20 Oct 2026</span><span><a href="work/zne-paper/">Posted my sole-author paper on zero-noise extrapolation to arXiv.</a></span></li><li><span class="d">2026</span><span>National finalist (Physics) at the IRIS National Fair; IBM Qiskit Global Summer School advanced certificate.</span></li><li><span class="d">Jun 2025</span><span><a href="work/freelance-cad/">Started freelance CAD and 3D design.</a></span></li><li><span class="d">Mar 2025</span><span><a href="work/space-settlement/">Became Head of Engineering at Cygna Space Society.</a></span></li><li><span class="d">2025</span><span><a href="work/hackathons/">Winners at Vasudha; finalists at Tetrix.</a></span></li><li><span class="d">Jun 2024</span><span><a href="work/viteza/">Joined Viteza as R&amp;D and CAD engineer.</a></span></li><li><span class="d">2024</span><span><a href="work/hackathons/">Game Dev runner-up at Exun; runners-up at Flamingo; winners at Vasudha.</a></span></li><li><span class="d">2023</span><span>Joined Cygna Space Society; top 10 at Esya.</span></li></ul>
+  </section>
+
+  <section class="sec" aria-labelledby="h-tools">
+    <h2 id="h-tools">Fields &amp; tools</h2>
+    <p>Quantum computing, computational fluid dynamics, CAD and the Internet of Things. SolidWorks, Fusion 360, Blender, Unity, Qiskit, Geant4.</p>
+  </section>
+
+  <section class="sec" aria-labelledby="h-con">
+    <h2 id="h-con">Connect</h2>
+    <p>Find me on <a href="https://www.linkedin.com/in/0aryan-kumar0/" target="_blank" rel="noopener">LinkedIn<svg class="arr" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 9 L9 1 M2.6 1 H9 V7.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a> and <a href="https://github.com/Aryan278" target="_blank" rel="noopener">GitHub<svg class="arr" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 9 L9 1 M2.6 1 H9 V7.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>. My paper is on <a href="https://arxiv.org/abs/2610.28705" target="_blank" rel="noopener">arXiv<svg class="arr" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 9 L9 1 M2.6 1 H9 V7.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>.</p>
+  </section>
+
+  <footer class="sec foot"><span>Updated December 2026</span><span><a href="https://github.com/Aryan278/aryan278.github.io" target="_blank" rel="noopener">Site source<svg class="arr" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 9 L9 1 M2.6 1 H9 V7.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></span></footer>
+</div>
 <div class="grain" aria-hidden="true"></div>
-
-<script>
-{
-  /* Watercolour splashes: each blot is a soft wash with a pooled rim, granulation and spatter.
-     The blots form a mask; the painting is drawn only where they are, multiplied into the paper. */
-  const cv = document.getElementById('wash');
-  const ctx = cv.getContext('2d');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const img = new Image();
-  let W = 0, H = 0, DPR = 1, ready = false, raf = 0;
-  const splats = [];
-  let seed = 9;
-  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-
-  function size() {
-    DPR = Math.min(window.devicePixelRatio || 1, 2);
-    W = innerWidth; H = innerHeight;
-    cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
-  }
-
-  function blot() {
-    const S = 360, R = S * 0.27, c = document.createElement('canvas');
-    c.width = c.height = S;
-    const g = c.getContext('2d');
-    const ph = [rnd() * 6.3, rnd() * 6.3, rnd() * 6.3, rnd() * 6.3];
-    const am = [0.12 + rnd() * 0.1, 0.06 + rnd() * 0.06, 0.03 + rnd() * 0.04, 0.02];
-    const rad = t => R * (1 + am[0] * Math.sin(3 * t + ph[0]) + am[1] * Math.sin(5 * t + ph[1]) + am[2] * Math.sin(9 * t + ph[2]) + am[3] * Math.sin(17 * t + ph[3]));
-    const path = (ctx2, k, s) => {
-      ctx2.beginPath();
-      for (let i = 0; i <= 160; i++) {
-        const t = i / 160 * Math.PI * 2, r = rad(t) * s;
-        const x = S / 2 * k + Math.cos(t) * r * k, y = S / 2 * k + Math.sin(t) * r * k;
-        i ? ctx2.lineTo(x, y) : ctx2.moveTo(x, y);
-      }
-      ctx2.closePath();
-    };
-    // soft body: draw small, scale up for a wet, feathered edge
-    const lo = document.createElement('canvas'), q = 0.28;
-    lo.width = lo.height = Math.round(S * q);
-    const lg = lo.getContext('2d');
-    lg.fillStyle = 'rgba(255,255,255,0.62)';
-    path(lg, q, 1); lg.fill();
-    for (let i = 0; i < 4; i++) {
-      const a = rnd() * 6.3, d = R * 0.4 * rnd() * q, r = R * (0.3 + rnd() * 0.35) * q;
-      const x = S / 2 * q + Math.cos(a) * d, y = S / 2 * q + Math.sin(a) * d;
-      const gr = lg.createRadialGradient(x, y, 0, x, y, r);
-      gr.addColorStop(0, 'rgba(255,255,255,0.22)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
-      lg.fillStyle = gr; lg.beginPath(); lg.arc(x, y, r, 0, 6.3); lg.fill();
-    }
-    g.imageSmoothingEnabled = true;
-    g.drawImage(lo, 0, 0, S, S);
-    // pooled pigment at the drying edge
-    g.lineJoin = 'round';
-    g.strokeStyle = 'rgba(255,255,255,0.34)'; g.lineWidth = 2.4; path(g, 1, 0.985); g.stroke();
-    g.strokeStyle = 'rgba(255,255,255,0.16)'; g.lineWidth = 1.2; path(g, 1, 0.94); g.stroke();
-    // granulation
-    g.globalCompositeOperation = 'destination-out';
-    for (let i = 0; i < 260; i++) {
-      const a = rnd() * 6.3, d = Math.sqrt(rnd()) * R * 0.95;
-      g.fillStyle = 'rgba(0,0,0,' + (0.06 + rnd() * 0.14) + ')';
-      g.beginPath(); g.arc(S / 2 + Math.cos(a) * d, S / 2 + Math.sin(a) * d, 0.5 + rnd() * 1.6, 0, 6.3); g.fill();
-    }
-    // spatter: droplets flung past the edge, a few in short trails
-    g.globalCompositeOperation = 'source-over';
-    const n = 16 + Math.floor(rnd() * 22);
-    for (let i = 0; i < n; i++) {
-      const a = rnd() * 6.3, d = R * (1.08 + Math.pow(rnd(), 1.6) * 0.95), r = 0.6 + Math.pow(rnd(), 2.2) * 5.5;
-      g.fillStyle = 'rgba(255,255,255,' + (0.55 + rnd() * 0.4) + ')';
-      g.beginPath(); g.ellipse(S / 2 + Math.cos(a) * d, S / 2 + Math.sin(a) * d, r * (1 + rnd() * 0.8), r, a, 0, 6.3); g.fill();
-    }
-    for (let k = 0; k < 2; k++) {
-      const a = rnd() * 6.3;
-      for (let j = 0; j < 5; j++) {
-        const d = R * (1.05 + j * 0.13), r = 3.2 - j * 0.55;
-        g.fillStyle = 'rgba(255,255,255,0.8)';
-        g.beginPath(); g.arc(S / 2 + Math.cos(a) * d, S / 2 + Math.sin(a) * d, Math.max(0.6, r), 0, 6.3); g.fill();
-      }
-    }
-    return c;
-  }
-  const blots = Array.from({ length: 8 }, blot);
-
-  function cover() {
-    const s = Math.max(W / img.naturalWidth, H / img.naturalHeight);
-    const w = img.naturalWidth * s, h = img.naturalHeight * s;
-    ctx.drawImage(img, (W - w) / 2, (H - h) / 2, w, h);
-  }
-
-  const GROW = 420, HOLD = 250, FADE = 800;
-  function frame(now) {
-    raf = 0;
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.globalCompositeOperation = 'source-over';
-    ctx.clearRect(0, 0, cv.width, cv.height);
-    if (!splats.length) return;
-    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    for (let i = splats.length - 1; i >= 0; i--) {
-      const p = splats[i], age = now - p.t;
-      if (age > GROW + HOLD + FADE) { splats.splice(i, 1); continue; }
-      const k = reduce ? 1 : Math.min(1, age / GROW), e = 1 - Math.pow(1 - k, 3);
-      const sc = 0.55 + 0.45 * e;
-      ctx.globalAlpha = age < GROW + HOLD ? Math.min(1, 0.35 + e) : Math.max(0, 1 - (age - GROW - HOLD) / FADE);
-      const d = p.r * sc / 0.27;
-      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
-      ctx.drawImage(p.b, -d / 2, -d / 2, d, d);
-      ctx.restore();
-    }
-    ctx.globalAlpha = 1;
-    ctx.globalCompositeOperation = 'source-in';
-    cover();
-    if (splats.length) raf = requestAnimationFrame(frame);
-  }
-  const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
-
-  function splash(x, y, big) {
-    if (!ready) return;
-    splats.push({ x, y, r: (big ? 1.6 : 1) * (70 + rnd() * 110), rot: rnd() * 6.3, b: blots[Math.floor(rnd() * blots.length)], t: performance.now() });
-    if (splats.length > 70) splats.shift();
-    kick();
-  }
-
-  let lx = null, ly = null, travel = 0;
-  addEventListener('pointermove', e => {
-    if (lx === null) { lx = e.clientX; ly = e.clientY; return; }
-    travel += Math.hypot(e.clientX - lx, e.clientY - ly);
-    lx = e.clientX; ly = e.clientY;
-    if (travel > 85) { travel = 0; splash(e.clientX + (rnd() - 0.5) * 30, e.clientY + (rnd() - 0.5) * 30); }
-  }, { passive: true });
-  addEventListener('pointerdown', e => splash(e.clientX, e.clientY, true), { passive: true });
-  addEventListener('resize', () => { size(); kick(); });
-
-  size();
-  img.onload = () => { ready = true; };
-  img.src = 'assets/painting.jpg';
-}
-</script>
+<script src="assets/wash.js" defer></script>
 </body>
 </html>

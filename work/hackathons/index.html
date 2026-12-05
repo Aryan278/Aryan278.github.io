@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hackathons · Aryan Kumar</title>
+<meta name="description" content="Exun ’24 Game Dev runner-up, Flamingo ’24 runners-up, Vasudha ’24 and ’25 winners.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body class="strike">
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <filter id="bleed-s" x="-3%" y="-10%" width="106%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="3" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="0.85" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.38" numOctaves="3" seed="21" result="g"/>
+      <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.42 0 0 0 0.74" result="ga"/>
+      <feComposite in="d" in2="ga" operator="in"/>
+    </filter>
+    <filter id="bleed-m" x="-3%" y="-10%" width="106%" height="120%">
+      <feMorphology operator="dilate" radius="0.3" result="m"/>
+      <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="3" seed="5" result="n"/>
+      <feDisplacementMap in="m" in2="n" scale="1.6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="bleed-l" x="-3%" y="-10%" width="106%" height="120%">
+      <feMorphology operator="dilate" radius="0.6" result="m"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="5" result="n"/>
+      <feDisplacementMap in="m" in2="n" scale="3.3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
+<canvas id="wash" aria-hidden="true" data-src="../../assets/painting.jpg"></canvas>
+
+<div class="record detail">
+  <nav class="sec back"><a href="../../#record"><svg class="arr lead" viewBox="0 0 12 10" aria-hidden="true"><path d="M11 5 H1.5 M5 1.5 L1.5 5 L5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Aryan Kumar</a></nav>
+  <header class="sec">
+    <p class="kicker">Competitions · hackathons</p>
+    <h1 class="strike-l">Hackathons</h1>
+    <p class="lede">Tech hackathons, sometimes solo and mostly as a two-person team with a close friend.</p>
+    <p class="links"><a href="https://exunclan.com/" target="_blank" rel="noopener">Exun<svg class="arr" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 9 L9 1 M2.6 1 H9 V7.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+  </header>
+  <section class="sec"><dl class="facts"><div><dt>Time</dt><dd>Grades 9–11 · 4 hrs a week, 35 weeks a year</dd></div></dl></section>
+  <section class="sec"><h2>Results</h2><ul class="leaders plain"><li><span>Exun 2024</span><span class="dots" aria-hidden="true"></span><span class="v">Game Dev runner-up: built a Unity game in 24 hours.</span></li><li><span>Flamingo 2024</span><span class="dots" aria-hidden="true"></span><span class="v">Runners-up (Rs. 2,500 prize).</span></li><li><span>Vasudha 2024 and 2025</span><span class="dots" aria-hidden="true"></span><span class="v">Winners, both years.</span></li><li><span>Tetrix 2025</span><span class="dots" aria-hidden="true"></span><span class="v">Finalists.</span></li><li><span>Esya 2023</span><span class="dots" aria-hidden="true"></span><span class="v">Top 10.</span></li></ul></section>
+  <nav class="sec pager" aria-label="More work">
+    <a href="../quantum-programs/"><svg class="arr lead" viewBox="0 0 12 10" aria-hidden="true"><path d="M11 5 H1.5 M5 1.5 L1.5 5 L5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Quantum programs &amp; competitions</a>
+    <a href="../viteza/">Viteza · F1 in Schools<svg class="arr" viewBox="0 0 12 10" aria-hidden="true"><path d="M1 5 H10.5 M7 1.5 L10.5 5 L7 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </nav>
+  <footer class="sec foot"><span>Aryan Kumar · Gurgaon, India</span><span><a href="../../">Home</a></span></footer>
+</div>
+<div class="grain" aria-hidden="true"></div>
+<script src="../../assets/wash.js" defer></script>
+</body>
+</html>
