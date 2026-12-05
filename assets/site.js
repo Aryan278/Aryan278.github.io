@@ -44,15 +44,6 @@
     }
   } else ready();
 
-  // the line under "Scroll to read the record" fades out as the reader scrolls
-  const line = document.querySelector('.down i');
-  if (line) {
-    let f = 0;
-    const fade = () => { f = 0; line.style.setProperty('--line', Math.max(0, 1 - scrollY / (innerHeight * 0.35)).toFixed(3)); };
-    addEventListener('scroll', () => { if (!f) f = requestAnimationFrame(fade); }, { passive: true });
-    fade();
-  }
-
   // sections and entries ease up as they arrive
   const rv = [...document.querySelectorAll('.rv')];
   document.querySelectorAll('.items, .rows').forEach(list => {

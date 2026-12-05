@@ -1,6 +1,6 @@
 /* Watercolour splats on the paper. Nothing lands: each one blooms through the sheet from a faint
    wet stain, its uneven front creeping outward along the fingers to the drops and mist, while the
-   colour deepens and sharpens. It holds, then white specks eat it away. About 8.5 s each, a handful
+   colour deepens and sharpens. It holds, then white specks eat it away. About 8.5 s each, a few
    at once, over text as well as empty space, and they scroll with the paper.
    The splats are a mask over the painting. */
 (() => {
@@ -269,11 +269,11 @@
   }
   function loop() {
     const onScreen = blots.filter(p => { const vy = p.y - scrollY; return vy > -p.r * 2 && vy < H + p.r * 2; }).length;
-    if (!document.hidden && ready && onScreen < (W < 700 ? 3 : 5)) {
+    if (!document.hidden && ready && onScreen < (W < 700 ? 2 : 3)) {
       const at = place();
       if (at) { blots.push({ ...at, rot: rnd() * 6.3, k: kinds[Math.floor(rnd() * kinds.length)], t: performance.now() }); kick(); }
     }
-    setTimeout(loop, reduce ? 5000 : 900 + rnd() * 900);
+    setTimeout(loop, reduce ? 5000 : 1600 + rnd() * 1600);
   }
 
   addEventListener('resize', () => { size(); kick(); });

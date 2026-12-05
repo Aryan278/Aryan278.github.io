@@ -41,9 +41,10 @@ h1{filter:url(#bleed-l)}
 .contents a:hover{background-size:100% 1px}
 .contents span{margin:0 .35em;color:var(--soft)}
 .light{position:absolute;inset:0;pointer-events:none;z-index:4;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
-.down{position:absolute;bottom:0;left:50%;translate:-50% 0;display:flex;flex-direction:column;align-items:center;gap:10px;
-  font-size:14px;padding:8px 12px 2px;white-space:nowrap;text-decoration:none}
-.down i{display:block;width:1.5px;height:120px;background:linear-gradient(currentColor,rgba(61,57,52,0));opacity:var(--line,1)}
+.down{position:absolute;bottom:clamp(14px,3vh,28px);left:50%;translate:-50% 0;display:flex;align-items:center;gap:.75em;
+  font-size:14px;padding:8px 12px;white-space:nowrap;text-decoration:none}
+.down .dn{width:.62em;height:.78em;overflow:visible;transition:transform .35s var(--ease)}
+.down:hover .dn{transform:translateY(3px)}
 .seal{color:var(--seal);mix-blend-mode:multiply;overflow:visible}
 .seal.corner{position:absolute;z-index:4;top:clamp(28px,8vh,80px);right:clamp(20px,7vw,110px);width:clamp(86px,10vw,136px);height:auto;opacity:.8;transform:rotate(-14deg)}
 
@@ -66,7 +67,7 @@ h1{filter:url(#bleed-l)}
 .js .rv.in .item,.js .rv.in .row{opacity:1;transform:none;transition:opacity .8s ease var(--d,0s),transform .8s var(--ease) var(--d,0s)}
 
 /* the record */
-.record{max-width:660px;margin:0 auto;padding:12px 22px 56px;box-sizing:border-box}
+.record{max-width:660px;margin:0 auto;padding:clamp(40px,6vw,64px) 22px 56px;box-sizing:border-box}
 .sec{margin:0 0 56px;scroll-margin-top:24px}
 .sec p{margin:0 0 12px}
 .intro p{font-size:17px}
