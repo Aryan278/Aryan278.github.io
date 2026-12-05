@@ -1,6 +1,6 @@
 /* Printed on paper. One typewriter face; ink that bleeds and grains into ivory fibres;
    watercolour splashes land on their own and uncover a painting under the sheet. */
-:root{--ink:#3d3934;--soft:#6b655c;--rule:rgba(61,57,52,.3);--hover:#2c6c42;--seal:#9b3d2c;--ease:cubic-bezier(.2,.7,.2,1)}
+:root{--ink:#3d3934;--soft:#6b655c;--rule:rgba(61,57,52,.3);--hover:#1f4fa3;--seal:#9b3d2c;--ease:cubic-bezier(.2,.7,.2,1)}
 @view-transition{navigation:auto}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.45s;animation-timing-function:ease}
 html{scroll-behavior:smooth}
@@ -73,6 +73,9 @@ h1{filter:url(#bleed-l)}
 .intro p{font-size:17px}
 h2{margin:0 0 14px;font-weight:400;font-size:16px;letter-spacing:.04em;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
 .note{color:var(--soft);font-size:15px}
+.now p{display:flex;align-items:baseline;gap:12px;font-size:17px}
+.now .dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--seal);transform:translateY(-1px);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.9;box-shadow:0 0 0 0 rgba(155,61,44,.35)}50%{opacity:.55;box-shadow:0 0 0 6px rgba(155,61,44,0)}}
 .rows,.items{list-style:none;margin:0;padding:0;border-bottom:1px dashed var(--rule)}
 .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;align-items:baseline;padding:14px 0;border-top:1px dashed var(--rule)}
 .row .t,.item .t{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .4s var(--ease),color .25s}
@@ -81,6 +84,7 @@ h2{margin:0 0 14px;font-weight:400;font-size:16px;letter-spacing:.04em;text-deco
 .row p{margin:4px 0 0;color:var(--soft);font-size:15px;line-height:1.6}
 .row .go{margin:0;white-space:nowrap;font-size:14px}
 .row .go a{text-decoration:none}
+.row .go .arr.nxt{margin-right:.2em}
 .item{padding:13px 0;border-top:1px dashed var(--rule);scroll-margin-top:24px}
 .ih{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 18px}
 .item .t{font-size:16.5px}

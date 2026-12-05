@@ -54,13 +54,20 @@
 <canvas id="wash" aria-hidden="true" data-src="assets/painting.jpg"></canvas>
 
 <div class="paper">
-  <svg class="seal corner" viewBox="0 0 160 160" role="img" aria-label="Seal: Aryan Kumar, Gurgaon, 2026">
-  <defs><path id="ring-corner" d="M80 80 m-57 0 a57 57 0 1 1 114 0 a57 57 0 1 1 -114 0"/></defs>
+  <svg class="seal corner" viewBox="0 0 160 160" role="img" aria-label="Seal: Aryan Kumar, Gurgaon, 6/8/2009">
+  <defs>
+    <path id="top-corner" d="M26.87 65.76 A55 55 0 0 1 133.13 65.76"/>
+    <path id="bot-corner" d="M43.86 131.61 A63 63 0 0 0 116.14 131.61"/>
+  </defs>
   <g filter="url(#stampink)" fill="none" stroke="currentColor">
     <circle cx="80" cy="80" r="74" stroke-width="3.2"/><circle cx="80" cy="80" r="70" stroke-width="1"/>
-    <circle cx="80" cy="80" r="43" stroke-width="1.6"/>
-    <text fill="currentColor" stroke="none" font-size="14.5" letter-spacing="2.4"><textPath href="#ring-corner">ARYAN KUMAR · GURGAON · MMXXVI ·</textPath></text>
-    <text x="80" y="92" text-anchor="middle" fill="currentColor" stroke="none" font-size="34">AK</text>
+    <circle cx="80" cy="80" r="44" stroke-width="1.6"/>
+    <g fill="currentColor" stroke="none" font-size="11.5">
+      <text text-anchor="middle"><textPath href="#top-corner" startOffset="50%" textLength="140" lengthAdjust="spacing">ARYAN KUMAR · GURGAON</textPath></text>
+      <text text-anchor="middle"><textPath href="#bot-corner" startOffset="50%" textLength="74" lengthAdjust="spacing">6/8/2009</textPath></text>
+      <circle cx="24.56" cy="100.18" r="2.1"/><circle cx="135.44" cy="100.18" r="2.1"/>
+      <text x="80" y="92" text-anchor="middle" font-size="34">AK</text>
+    </g>
   </g>
 </svg>
   <main class="ink cover">
@@ -70,7 +77,7 @@
   </main>
   <div class="ink vol enter">
     <p class="big strike-l">Volume One</p>
-    <nav class="contents" aria-label="Contents"><a href="#work">Work</a> <span aria-hidden="true">·</span> <a href="#quantum">Quantum</a> <span aria-hidden="true">·</span> <a href="#space">Space</a> <span aria-hidden="true">·</span> <a href="#building">Building</a> <span aria-hidden="true">·</span> <a href="#hackathons">Hackathons</a> <span aria-hidden="true">·</span> <a href="#beyond">Beyond</a> <span aria-hidden="true">·</span> <a href="#write">Write</a></nav>
+    <nav class="contents" aria-label="Contents"><a href="#now">Now</a> <span aria-hidden="true">·</span> <a href="#work">Work</a> <span aria-hidden="true">·</span> <a href="#quantum">Quantum</a> <span aria-hidden="true">·</span> <a href="#space">Space</a> <span aria-hidden="true">·</span> <a href="#building">Building</a> <span aria-hidden="true">·</span> <a href="#hackathons">Hackathons</a> <span aria-hidden="true">·</span> <a href="#beyond">Beyond</a> <span aria-hidden="true">·</span> <a href="#write">Write</a></nav>
   </div>
   <div class="light" aria-hidden="true" style="background:linear-gradient(118deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.14) 22%,rgba(0,0,0,.035) 41%,rgba(255,255,255,.1) 63%,rgba(0,0,0,.045) 86%);mix-blend-mode:soft-light"></div>
   <div class="light" aria-hidden="true" style="background:radial-gradient(ellipse 65% 70% at 74% 26%,rgba(255,238,206,.55),rgba(255,238,206,0) 62%);mix-blend-mode:soft-light"></div>
@@ -91,6 +98,11 @@
     <p>I'm not a pure research nerd. My circumstances tweaked my preferences and skills toward analysing things strategically and from many sides, a habit honed over the years.</p>
   </section>
 
+  <section class="sec rv now" id="now" aria-labelledby="h-now">
+    <h2 id="h-now">Now</h2>
+    <p><span class="dot" aria-hidden="true"></span>Applying to grants and filing college applications :)</p>
+  </section>
+
   <section class="sec rv" id="work" aria-labelledby="h-work">
     <h2 id="h-work">Selected work</h2>
     <ul class="rows"><li class="row rv"><div><a class="t" href="work/zne-paper/">When Can Zero-Noise Extrapolation Be Trusted?</a><p>Sole-author quantum computing paper on arXiv, under journal review. IAPT Best Paper; IRIS National Fair finalist.</p></div><p class="go"><a href="work/zne-paper/">Case study<svg class="arr nxt" viewBox="0 0 12 10" aria-hidden="true"><path d="M1 5 H10.5 M7 1.5 L10.5 5 L7 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a> · <a href="https://arxiv.org/abs/2610.28705" target="_blank" rel="noopener">arXiv<svg class="arr ext" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 9 L9 1 M2.6 1 H9 V7.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p></li><li class="row rv"><div><a class="t" href="work/green-groove/">Green Groove</a><p>Checkout-free shopping: RFID wristbands, sensor shelves, a live cart. NCERT PRAYAAS grant; mentored through IIT Delhi.</p></div><p class="go"><a href="work/green-groove/">Case study<svg class="arr nxt" viewBox="0 0 12 10" aria-hidden="true"><path d="M1 5 H10.5 M7 1.5 L10.5 5 L7 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a> · <a href="https://sushxnthd.github.io/greengroove/" target="_blank" rel="noopener">Project<svg class="arr ext" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 9 L9 1 M2.6 1 H9 V7.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p></li><li class="row rv"><div><a class="t" href="work/cathartic/">Cathartic</a><p>Notice it. Pick it up. A litter app for housing societies, built with Garbage Free India. App built; grants applied for.</p></div><p class="go"><a href="work/cathartic/">Case study<svg class="arr nxt" viewBox="0 0 12 10" aria-hidden="true"><path d="M1 5 H10.5 M7 1.5 L10.5 5 L7 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a> · <a href="https://aryan278.github.io/cathartic/" target="_blank" rel="noopener">Site<svg class="arr ext" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 9 L9 1 M2.6 1 H9 V7.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p></li></ul>
@@ -108,13 +120,20 @@
     <div class="sheet">
       <p class="type">Dear reader,</p>
       <p class="type">Thank you for reading this far. If something here is useful to you, or you would like to build something together, write to me. I would be glad to hear from you.</p>
-      <div class="signrow"><p class="type sign">Yours, Aryan</p><svg class="seal letter-seal" viewBox="0 0 160 160" role="img" aria-label="Seal: Aryan Kumar, Gurgaon, 2026">
-  <defs><path id="ring-letter-seal" d="M80 80 m-57 0 a57 57 0 1 1 114 0 a57 57 0 1 1 -114 0"/></defs>
+      <div class="signrow"><p class="type sign">Yours, Aryan</p><svg class="seal letter-seal" viewBox="0 0 160 160" role="img" aria-label="Seal: Aryan Kumar, Gurgaon, 6/8/2009">
+  <defs>
+    <path id="top-letter-seal" d="M26.87 65.76 A55 55 0 0 1 133.13 65.76"/>
+    <path id="bot-letter-seal" d="M43.86 131.61 A63 63 0 0 0 116.14 131.61"/>
+  </defs>
   <g filter="url(#stampink)" fill="none" stroke="currentColor">
     <circle cx="80" cy="80" r="74" stroke-width="3.2"/><circle cx="80" cy="80" r="70" stroke-width="1"/>
-    <circle cx="80" cy="80" r="43" stroke-width="1.6"/>
-    <text fill="currentColor" stroke="none" font-size="14.5" letter-spacing="2.4"><textPath href="#ring-letter-seal">ARYAN KUMAR · GURGAON · MMXXVI ·</textPath></text>
-    <text x="80" y="92" text-anchor="middle" fill="currentColor" stroke="none" font-size="34">AK</text>
+    <circle cx="80" cy="80" r="44" stroke-width="1.6"/>
+    <g fill="currentColor" stroke="none" font-size="11.5">
+      <text text-anchor="middle"><textPath href="#top-letter-seal" startOffset="50%" textLength="140" lengthAdjust="spacing">ARYAN KUMAR · GURGAON</textPath></text>
+      <text text-anchor="middle"><textPath href="#bot-letter-seal" startOffset="50%" textLength="74" lengthAdjust="spacing">6/8/2009</textPath></text>
+      <circle cx="24.56" cy="100.18" r="2.1"/><circle cx="135.44" cy="100.18" r="2.1"/>
+      <text x="80" y="92" text-anchor="middle" font-size="34">AK</text>
+    </g>
   </g>
 </svg></div>
       <ul class="contact">
