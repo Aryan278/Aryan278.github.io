@@ -1,7 +1,7 @@
-/* Watercolour splats on the paper. Each lands as an irregular, frilled body with tapered fingers
-   ending in bulbs (some broken off into droplets), teardrop drops, chains of shrinking drops, tiny
-   secondary splats and a fine mist; it soaks in a little, holds, then white specks eat it away.
-   About 8 s each, several at once, only in empty space, and they scroll with the paper.
+/* Watercolour splats on the paper. Nothing lands: each one blooms through the sheet from a faint
+   wet stain, its uneven front creeping outward along the fingers to the drops and mist, while the
+   colour deepens and sharpens. It holds, then white specks eat it away. About 8.5 s each, many
+   at once, mostly in empty space, and they scroll with the paper.
    The splats are a mask over the painting. */
 (() => {
   const cv = document.getElementById('wash');
@@ -14,9 +14,13 @@
   let W = 0, H = 0, DPR = 1, ready = false, raf = 0, seed = (Date.now() % 100000) + 7;
   const blots = [];
   const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-  const HIT = 420, SPREAD = 2600, HOLD = 2600, EAT = 2800, LIFE = SPREAD + HOLD + EAT;
-  const easeOut = k => 1 - Math.pow(1 - k, 3);
+  const BLOOM = 4600, HOLD = 1700, EAT = 2300, LIFE = BLOOM + HOLD + EAT;
   const clamp = k => Math.max(0, Math.min(1, k));
+  const smooth = (a, b, k) => { const u = clamp((k - a) / (b - a)); return u * u * (3 - 2 * u); };
+  const M = 160, FW = 0.06, FRONT0 = -0.08;   // bloom mask size, front width, where the front starts
+  const mk = document.createElement('canvas'); mk.width = mk.height = M;
+  const mctx = mk.getContext('2d'), mdata = mctx.createImageData(M, M);
+  for (let i = 0; i < mdata.data.length; i += 4) mdata.data[i] = mdata.data[i + 1] = mdata.data[i + 2] = 255;
   const TEXT = '.cover, .vol, .down, .seal, .record .sec';
   const S = 520, R = S * 0.14;
 
@@ -148,24 +152,69 @@
     const eat = document.createElement('canvas'); eat.width = eat.height = S;
     const eg = eat.getContext('2d'); eg.fillStyle = '#000';
     for (let i = 0; i < 1100; i++) { const a = rnd() * 6.283, d = Math.sqrt(rnd()) * R * 3, rr = 0.6 + Math.pow(rnd(), 2) * 4.5; eg.globalAlpha = 0.4 + rnd() * 0.6; eg.beginPath(); eg.arc(S / 2 + Math.cos(a) * d, S / 2 + Math.sin(a) * d, rr, 0, 6.3); eg.fill(); }
-    return { crisp, soft, eat };
+    // when the wet front reaches each point: mostly distance from the centre, but warped by angle
+    // (some directions run ahead) and by two layers of noise, so the front is never a circle
+    const lattice = n => { const v = Array.from({ length: (n + 1) * (n + 1) }, rnd);
+      return (x, y) => { const gx = x * n, gy = y * n, ix = Math.min(n - 1, gx | 0), iy = Math.min(n - 1, gy | 0);
+        let fx = gx - ix, fy = gy - iy; fx = fx * fx * (3 - 2 * fx); fy = fy * fy * (3 - 2 * fy);
+        const a = v[iy * (n + 1) + ix], b = v[iy * (n + 1) + ix + 1], c = v[(iy + 1) * (n + 1) + ix], d = v[(iy + 1) * (n + 1) + ix + 1];
+        return a + (b - a) * fx + (c - a) * fy + (a - b - c + d) * fx * fy; }; };
+    const n1 = lattice(7), n2 = lattice(19), ph = Array.from({ length: 4 }, () => rnd() * 6.283), reach = R * 2.9;
+    const field = new Float32Array(M * M);
+    for (let j = 0; j < M; j++) for (let i = 0; i < M; i++) {
+      const x = (i + 0.5) / M * S - S / 2, y = (j + 0.5) / M * S - S / 2, t = Math.atan2(y, x);
+      const lean = 1 + 0.12 * Math.sin(2 * t + ph[0]) + 0.07 * Math.sin(3 * t + ph[1]) + 0.04 * Math.sin(5 * t + ph[2]) + 0.03 * Math.sin(9 * t + ph[3]);
+      // the body fills at an even rate by area (a stain soaking outward), the reach beyond it more slowly
+      const rho = Math.hypot(x, y) / reach * lean, rb = 0.36;
+      const base = rho <= rb ? 0.58 * (rho / rb) * (rho / rb) : 0.58 + 0.42 * Math.pow((rho - rb) / (1 - rb), 0.8);
+      field[j * M + i] = base + 0.1 * (n1(i / M, j / M) - 0.5) + 0.05 * (n2(i / M, j / M) - 0.5);
+    }
+    // the front ends exactly where this splat's furthest speck of ink is, so the bloom fills its whole time
+    let fmax = 0;
+    const cd = g.getImageData(0, 0, S, S).data;
+    for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) if (cd[(y * S + x) * 4 + 3] > 10) {
+      const f = field[Math.min(M - 1, (y * M / S) | 0) * M + Math.min(M - 1, (x * M / S) | 0)];
+      if (f > fmax) fmax = f;
+    }
+    return { crisp, soft, eat, field, fmax: fmax + FW };
+  }
+  // the bloom mask for one moment: revealed behind the front, feathered at it, with a slightly
+  // stronger wet edge right at the front while the inside is still pale
+  function bloomMask(field, front, k) {
+    const a = mdata.data, pale = 0.72 + 0.28 * k;
+    for (let i = 0, n = field.length; i < n; i++) {
+      const s = (front - field[i]) / FW;
+      if (s <= -1) { a[i * 4 + 3] = 0; continue; }
+      const u = s >= 1 ? 1 : (s + 1) / 2, v = u * u * (3 - 2 * u);
+      const edge = s < 4 ? Math.exp(-(s - 0.6) * (s - 0.6) * 0.6) : 0;
+      a[i * 4 + 3] = 255 * v * Math.min(1, pale + (1 - pale) * edge * 1.2);
+    }
+    mctx.putImageData(mdata, 0, 0);
+    return mk;
   }
   const kinds = Array.from({ length: 8 }, splat);
 
   function drawBlot(p, age) {
-    const k = clamp(age / HIT), ks = clamp(age / SPREAD), es = easeOut(ks);
-    const dying = clamp((age - SPREAD - HOLD) / EAT);
+    const k = reduce ? 1 : clamp(age / BLOOM), dry = clamp((age - BLOOM) / HOLD);
+    const dying = clamp((age - BLOOM - HOLD) / EAT);
     const d = p.r / 0.15, px = Math.ceil(d * DPR);
     if (tmp.width !== px) { tmp.width = tmp.height = px; }
     tctx.setTransform(1, 0, 0, 1, 0, 0); tctx.globalCompositeOperation = 'source-over'; tctx.globalAlpha = 1;
     tctx.clearRect(0, 0, px, px);
     tctx.translate(px / 2, px / 2); tctx.rotate(p.rot);
-    // it soaks in: a softened copy spreads a touch beyond the crisp edge
-    const ss = reduce ? 1.06 : 1 + 0.08 * es, sa = reduce ? 0.6 : clamp((age - 150) / 900) * 0.6;
-    tctx.globalAlpha = sa; tctx.drawImage(p.k.soft, -px * ss / 2, -px * ss / 2, px * ss, px * ss);
-    // the crisp splat lands, then loses some of its edge as it dries
-    const cs = reduce ? 1 : 0.9 + 0.1 * easeOut(k), ca = reduce ? 0.75 : (k < 1 ? easeOut(k) : 1 - 0.3 * es) * 0.9;
-    tctx.globalAlpha = ca; tctx.drawImage(p.k.crisp, -px * cs / 2, -px * cs / 2, px * cs, px * cs);
+    // a faint, blurry stain comes through first and keeps soaking a touch wider
+    const ss = 1 + 0.05 * k + 0.02 * dry;
+    tctx.globalAlpha = 0.6 * smooth(0, 0.3, k); tctx.drawImage(p.k.soft, -px * ss / 2, -px * ss / 2, px * ss, px * ss);
+    // the defined shape surfaces behind it, then loses a little edge as it dries
+    tctx.globalAlpha = 0.9 * smooth(0.06, 0.7, k) * (1 - 0.25 * dry); tctx.drawImage(p.k.crisp, -px / 2, -px / 2, px, px);
+    // only where the wet front has reached; it starts gently, spreads, then settles
+    if (k < 1) {
+      const e = 0.3 * smooth(0, 1, k) + 0.7 * k, front = FRONT0 + (p.k.fmax - FRONT0) * e;
+      tctx.globalCompositeOperation = 'destination-in'; tctx.globalAlpha = 1;
+      tctx.imageSmoothingQuality = 'high';
+      tctx.drawImage(bloomMask(p.k.field, front, k), -px / 2, -px / 2, px, px);
+      tctx.globalCompositeOperation = 'source-over';
+    }
     if (dying > 0) {
       tctx.globalCompositeOperation = 'destination-out';
       tctx.globalAlpha = Math.min(1, dying * 1.5); tctx.drawImage(p.k.eat, -px / 2, -px / 2, px, px);
