@@ -45,8 +45,8 @@ h1{filter:url(#bleed-l)}
   font-size:14px;padding:8px 12px;white-space:nowrap;text-decoration:none}
 .down .dn{width:.62em;height:.78em;overflow:visible;transition:transform .35s var(--ease)}
 .down:hover .dn{transform:translateY(3px)}
-.seal{color:var(--seal);mix-blend-mode:multiply;overflow:visible}
-.seal.corner{position:absolute;z-index:4;top:clamp(28px,8vh,80px);right:clamp(20px,7vw,110px);width:clamp(86px,10vw,136px);height:auto;opacity:.8;transform:rotate(-14deg)}
+.seal{display:block;height:auto;user-select:none;-webkit-user-select:none}
+.seal.corner{position:absolute;z-index:5;top:clamp(24px,7vh,72px);right:clamp(18px,6.5vw,104px);width:clamp(104px,11.5vw,160px)}
 
 /* first visit: the name types itself, then the rest of the cover settles */
 .w{display:inline-block;white-space:nowrap}
@@ -54,11 +54,12 @@ h1{filter:url(#bleed-l)}
 #name.typing .ch.k{animation:strike .17s ease-out forwards}
 @keyframes strike{0%{opacity:0;transform:translateY(-4px) scale(1.08)}55%{opacity:1}100%{opacity:1;transform:none}}
 .js .enter{opacity:0;transform:translateY(10px)}
-.js .seal.corner{opacity:0;transform:rotate(-14deg) scale(1.7)}
+.js .seal.corner{opacity:0;transform:translateY(-12px) scale(1.16)}
 .ready .enter{opacity:1;transform:none;transition:opacity .9s ease,transform .9s var(--ease)}
 .ready .meta.enter{transition-delay:.05s}.ready .year.enter{transition-delay:.2s}.ready .vol.enter{transition-delay:.38s}.ready .down.enter{transition-delay:.7s}
-.ready .seal.corner{animation:stamp .55s cubic-bezier(.3,1.5,.5,1) .5s forwards}
-@keyframes stamp{0%{opacity:0;transform:rotate(-14deg) scale(1.7)}60%{opacity:.85}100%{opacity:.8;transform:rotate(-14deg) scale(1)}}
+.ready .seal.corner{animation:stamp .7s cubic-bezier(.3,.9,.4,1) .5s forwards}
+/* the wax drops, squashes as it is pressed, and settles */
+@keyframes stamp{0%{opacity:0;transform:translateY(-12px) scale(1.16)}45%{opacity:1;transform:translateY(0) scale(.95)}75%{transform:scale(1.015)}100%{opacity:1;transform:none}}
 
 /* sections and entries ease up as they arrive */
 .js .rv{opacity:0;transform:translateY(14px)}
@@ -92,7 +93,9 @@ h2{margin:0 0 14px;font-weight:400;font-size:16px;letter-spacing:.04em;text-deco
 @keyframes flash{0%,30%{background:rgba(155,61,44,.08)}100%{background:transparent}}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;font-size:13px;color:var(--soft);border-top:1px solid var(--rule);padding-top:16px;margin-bottom:0}
 
-/* the letter */
+/* the letter: its type bleeds like ink; the wax seal sits on top of the paper, untouched */
+.letter{filter:none;mix-blend-mode:normal}
+.letter h2,.letter .type,.letter .contact{filter:url(#bleed-s)}
 .sheet{position:relative;padding:4px 0 0}
 .letter .type{font-size:17px;margin-bottom:14px}
 .signrow{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:10px;padding-right:16px}
@@ -100,10 +103,9 @@ h2{margin:0 0 14px;font-weight:400;font-size:16px;letter-spacing:.04em;text-deco
 .letter.typing .ch{opacity:0}
 .letter.typing .ch.k{opacity:1}
 .letter.typing .ch.k:has(+ .ch:not(.k)){box-shadow:1.5px 0 0 0 var(--ink)}
-.letter-seal{flex:none;width:118px;height:auto;opacity:.8;transform:rotate(9deg)}
-.js .letter-seal{opacity:0;transform:rotate(9deg) scale(1.7)}
-.letter.typed .letter-seal{animation:stamp2 .55s cubic-bezier(.3,1.5,.5,1) .2s forwards}
-@keyframes stamp2{0%{opacity:0;transform:rotate(9deg) scale(1.7)}60%{opacity:.85}100%{opacity:.8;transform:rotate(9deg) scale(1)}}
+.letter-seal{flex:none;width:132px}
+.js .letter-seal{opacity:0;transform:translateY(-12px) scale(1.16)}
+.letter.typed .letter-seal{animation:stamp .7s cubic-bezier(.3,.9,.4,1) .2s forwards}
 .contact{list-style:none;margin:28px 0 0;padding:16px 0 0;border-top:1px dashed var(--rule);display:flex;flex-wrap:wrap;gap:6px 26px;font-size:15px}
 
 /* detail pages */
@@ -127,13 +129,12 @@ h2{margin:0 0 14px;font-weight:400;font-size:16px;letter-spacing:.04em;text-deco
   .row{grid-template-columns:minmax(0,1fr)}
   .facts div{grid-template-columns:minmax(0,1fr)}
   .item .r{white-space:normal}
-  .seal.corner{top:22px;right:18px;width:78px}
-  .letter-seal{width:82px}
+  .seal.corner{top:18px;right:14px;width:88px}
+  .letter-seal{width:96px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js .rv,.js .rv .item,.js .rv .row,.js .enter{opacity:1!important;transform:none!important}
-  .js .seal.corner{opacity:.8;transform:rotate(-14deg)}
-  .js .letter-seal{opacity:.8;transform:rotate(9deg)}
+  .js .seal.corner,.js .letter-seal{opacity:1;transform:none}
 }
