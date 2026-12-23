@@ -1,5 +1,4 @@
-/* Printed on paper. One typewriter face; ink that bleeds and grains into ivory fibres;
-   watercolour splashes land on their own and uncover a painting under the sheet. */
+/* Printed on paper. One typewriter face; ink that bleeds and grains into ivory fibres. */
 :root{--ink:#3d3934;--soft:#6b655c;--rule:rgba(61,57,52,.3);--hover:#1f4fa3;--seal:#9b3d2c;--ease:cubic-bezier(.2,.7,.2,1)}
 @view-transition{navigation:auto}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.45s;animation-timing-function:ease}
@@ -20,7 +19,6 @@ a:hover .arr.ext{transform:translate(2px,-2px)}
 a:hover .arr.nxt{transform:translateX(4px)}
 a:hover .arr.prv{transform:translateX(-4px)}
 
-#wash{position:fixed;inset:0;width:100vw;height:100vh;z-index:2;pointer-events:none;mix-blend-mode:multiply}
 .grain{position:fixed;inset:0;pointer-events:none;z-index:6;background:url(grain.png) repeat;background-size:256px;mix-blend-mode:overlay;opacity:.13}
 .ink,.sec{position:relative;z-index:3;mix-blend-mode:multiply;filter:url(#bleed-s)}
 h1{filter:url(#bleed-l)}
@@ -37,7 +35,7 @@ h1{filter:url(#bleed-l)}
 .vol{margin-top:48px}
 .big{margin:0;font-size:28px;letter-spacing:.06em}
 .contents{margin-top:14px;font-size:14px;line-height:2;max-width:700px}
-.contents a{text-decoration:none;padding:4px 2px;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 4px)/0 1px no-repeat;transition:background-size .35s var(--ease),color .25s}
+.contents a{text-decoration:none;white-space:nowrap;padding:4px 2px;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 4px)/0 1px no-repeat;transition:background-size .35s var(--ease),color .25s}
 .contents a:hover{background-size:100% 1px}
 .contents span{margin:0 .35em;color:var(--soft)}
 .light{position:absolute;inset:0;pointer-events:none;z-index:4;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
@@ -117,7 +115,7 @@ h2{margin:0 0 14px;font-weight:400;font-size:16px;letter-spacing:.04em;text-deco
 .lede{font-size:17px}
 .links{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px;margin-top:4px!important}
 .facts{margin:0;border-top:1px dashed var(--rule)}
-.facts div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:2px 18px;padding:9px 0;border-bottom:1px dashed var(--rule)}
+.facts div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:2px 18px;padding:9px 0;border-bottom:1px dashed var(--rule)}
 .facts dt{color:var(--soft);font-size:14px}
 .facts dd{margin:0;font-size:15px}
 .steps{margin:0;padding-left:1.6em}
