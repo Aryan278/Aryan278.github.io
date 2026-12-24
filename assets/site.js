@@ -4,14 +4,19 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const body = document.body;
 
-  function split(el) {
+  // Letters that arrive one at a time can't see their neighbours, so the font can't rotate its strikes by itself.
+  // This picks them the way the font would: one version on, or two after these letters.
+  const TWO = 'aeoscmTRwh,2';
+  function split(el, strikes) {
+    let v = 0;
+    const strike = (s, c) => { s.style.fontFeatureSettings = v ? `"ss0${v}"` : '"calt" 0'; v = (v + (TWO.includes(c) ? 2 : 1)) % strikes; };
     const text = el.textContent, spans = [], wrap = document.createElement('span');
     wrap.setAttribute('aria-hidden', 'true');
     text.split(/(\s+)/).forEach(part => {
       if (!part) return;
-      if (/^\s+$/.test(part)) { const s = document.createElement('span'); s.className = 'ch'; s.textContent = ' '; wrap.appendChild(s); spans.push(s); return; }
+      if (/^\s+$/.test(part)) { const s = document.createElement('span'); s.className = 'ch'; s.textContent = ' '; strike(s, ' '); wrap.appendChild(s); spans.push(s); return; }
       const w = document.createElement('span'); w.className = 'w';
-      for (const c of part) { const s = document.createElement('span'); s.className = 'ch'; s.textContent = c; w.appendChild(s); spans.push(s); }
+      for (const c of part) { const s = document.createElement('span'); s.className = 'ch'; s.textContent = c; strike(s, c); w.appendChild(s); spans.push(s); }
       wrap.appendChild(w);
     });
     if (!el.hasAttribute('aria-label')) el.setAttribute('aria-label', text.trim());
@@ -37,7 +42,7 @@
     try { seen = sessionStorage.getItem('typed') === '1'; } catch (e) {}
     if (reduce || seen) ready();
     else {
-      const spans = split(name);
+      const spans = split(name, 3);
       name.classList.add('typing');
       setTimeout(() => type(spans, 95, () => { ready(); try { sessionStorage.setItem('typed', '1'); } catch (e) {} }), 450);
       setTimeout(ready, 4500);
@@ -63,7 +68,7 @@
     const paras = [...letter.querySelectorAll('.type')];
     if (reduce || !('IntersectionObserver' in window)) letter.classList.add('typed');
     else {
-      const all = paras.map(split);
+      const all = paras.map(p => split(p, 4));
       letter.classList.add('typing');
       const io2 = new IntersectionObserver(es => {
         if (!es.some(e => e.isIntersecting)) return;

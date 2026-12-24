@@ -13,62 +13,34 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f2eee4">
+<meta name="theme-color" content="#f4f0e6">
 <link rel="icon" href="../../assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/site.css?v=f2136277">
+<link rel="preload" href="../../assets/type-body.woff2?v=7a84ac05" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/type-display.woff2?v=2316fd79" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=d8f9a866">
 <script>document.documentElement.classList.add('js')</script>
 </head>
-<body class="strike">
-<svg width="0" height="0" aria-hidden="true" style="position:absolute">
-  <defs>
-    <filter id="bleed-s" x="-3%" y="-10%" width="106%" height="120%">
-      <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="3" result="n"/>
-      <feDisplacementMap in="SourceGraphic" in2="n" scale="0.85" xChannelSelector="R" yChannelSelector="G" result="d"/>
-      <feTurbulence type="fractalNoise" baseFrequency="0.38" numOctaves="3" seed="21" result="g"/>
-      <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.42 0 0 0 0.74" result="ga"/>
-      <feComposite in="d" in2="ga" operator="in"/>
-    </filter>
-    <filter id="bleed-m" x="-3%" y="-10%" width="106%" height="120%">
-      <feMorphology operator="dilate" radius="0.3" result="m"/>
-      <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="3" seed="5" result="n"/>
-      <feDisplacementMap in="m" in2="n" scale="1.6" xChannelSelector="R" yChannelSelector="G"/>
-    </filter>
-    <filter id="bleed-l" x="-3%" y="-10%" width="106%" height="120%">
-      <feMorphology operator="dilate" radius="0.6" result="m"/>
-      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="5" result="n"/>
-      <feDisplacementMap in="m" in2="n" scale="3.3" xChannelSelector="R" yChannelSelector="G"/>
-    </filter>
-    <filter id="stampink" x="-5%" y="-5%" width="110%" height="110%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="11" result="n"/>
-      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 1.75" result="m"/>
-      <feComposite in="SourceGraphic" in2="m" operator="in" result="t"/>
-      <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="4" result="w"/>
-      <feDisplacementMap in="t" in2="w" scale="2.5"/>
-    </filter>
-  </defs>
-</svg>
+<body>
 <div class="record detail">
-  <nav class="sec back"><a href="../../"><svg class="arr lead prv" viewBox="0 0 12 10" aria-hidden="true"><path d="M11 5 H1.5 M5 1.5 L1.5 5 L5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Aryan Kumar</a></nav>
+  <nav class="sec back"><a href="../../"><i class="arr lead prv" aria-hidden="true"></i>Aryan Kumar</a></nav>
   <header class="sec rv">
     <p class="kicker">Quantum science · research paper</p>
-    <h1 class="strike-l">When Can Zero-Noise Extrapolation Be Trusted?</h1>
+    <h1>When Can Zero-Noise Extrapolation Be Trusted?</h1>
     <p class="lede">My sole author paper on “When Can Zero-Noise Extrapolation Be Trusted?” is accepted for presentation at National University of Singapore in February 2027. This paper reflects my work at high school level.</p>
     <p>Today’s quantum computers make errors, which scientists call noise. A popular way to correct for them is to estimate what the answer would have been with no noise at all. My paper shows when that estimate can be believed, and when it should be refused. I came up with the question, ran the experiments and wrote the paper myself.</p>
-    <p class="links"><a href="https://arxiv.org/abs/2610.28705" target="_blank" rel="noopener">arXiv abstract<svg class="arr ext" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 9 L9 1 M2.6 1 H9 V7.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a> <a href="https://arxiv.org/pdf/2610.28705" target="_blank" rel="noopener">Paper PDF<svg class="arr ext" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 9 L9 1 M2.6 1 H9 V7.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a> <a href="https://irisnationalfair.org/" target="_blank" rel="noopener">IRIS National Fair<svg class="arr ext" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 9 L9 1 M2.6 1 H9 V7.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a> <a href="https://iapt.org.in/" target="_blank" rel="noopener">IAPT<svg class="arr ext" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 9 L9 1 M2.6 1 H9 V7.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+    <p class="links"><a href="https://arxiv.org/abs/2610.28705" target="_blank" rel="noopener">arXiv abstract<i class="arr ext" aria-hidden="true"></i></a> <a href="https://arxiv.org/pdf/2610.28705" target="_blank" rel="noopener">Paper PDF<i class="arr ext" aria-hidden="true"></i></a> <a href="https://irisnationalfair.org/" target="_blank" rel="noopener">IRIS National Fair<i class="arr ext" aria-hidden="true"></i></a> <a href="https://iapt.org.in/" target="_blank" rel="noopener">IAPT<i class="arr ext" aria-hidden="true"></i></a></p>
   </header>
   <section class="sec rv"><dl class="facts"><div><dt>Role</dt><dd>Sole author and principal investigator</dd></div><div><dt>Accepted</dt><dd>QIP 2027 (Quantum Information Processing), the #1 international conference in the field, 20–26 February 2027</dd></div><div><dt>Status</dt><dd>Free to read on arXiv, an online library of research papers (number 2610.28705), and under review at a journal</dd></div><div><dt>Posted</dt><dd>20 October 2026; revised 2 December 2026</dd></div><div><dt>Recognition</dt><dd>Best Paper Award, Indian Association of Physics Teachers (IAPT) · National finalist in Physics, IRIS National Fair 2026</dd></div></dl></section>
   <section class="sec rv"><h2>The question, in technical terms</h2><p>Zero-noise extrapolation (ZNE) estimates what a quantum computer would measure without noise, using only data taken at amplified noise. A precise extrapolation is not necessarily a correct one. I studied that gap on IBM Quantum dynamic circuits, varying gate noise, feedforward latency and mid-circuit-measurement noise as three independent knobs.</p></section><section class="sec rv"><h2>What I found</h2><p>Across three circuits, five ZNE strategies agreed with one another yet excluded the exactly known ideal value for three of six observables. The paper proposes a certify-or-refuse alternative: a linear program returns every zero-noise value consistent with the data and declared curvature budgets, and refuses to certify when that range is wide.</p></section><section class="sec rv"><h2>Why it refuses</h2><p>The refusal is structural. Because noise cannot be set below its native level, every design and shot budget leaves a floor on how narrow the certified interval can be. When the zero-noise limit is not identified, refusing to certify is more defensible than reporting false precision.</p></section>
   <nav class="sec pager" aria-label="More work">
-    <a href="../teaching/"><svg class="arr lead prv" viewBox="0 0 12 10" aria-hidden="true"><path d="M11 5 H1.5 M5 1.5 L1.5 5 L5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Teaching children</a>
-    <a href="../green-groove/">Green Groove<svg class="arr nxt" viewBox="0 0 12 10" aria-hidden="true"><path d="M1 5 H10.5 M7 1.5 L10.5 5 L7 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a href="../teaching/"><i class="arr lead prv" aria-hidden="true"></i>Teaching children</a>
+    <a href="../green-groove/">Green Groove<i class="arr nxt" aria-hidden="true"></i></a>
   </nav>
   <footer class="sec foot"><span>Aryan Kumar · Gurgaon, India</span><span><a href="mailto:aryankumar.dx@gmail.com">aryankumar.dx@gmail.com</a></span></footer>
 </div>
-<div class="grain" aria-hidden="true"></div>
-<script src="../../assets/site.js?v=2271c935" defer></script>
+<div class="wear" aria-hidden="true"></div>
+<script src="../../assets/site.js?v=2ad92583" defer></script>
+<script src="../../assets/leaves.js?v=1a2aaf2c" defer></script>
 </body>
 </html>
