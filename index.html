@@ -13,59 +13,27 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f2eee4">
+<meta name="theme-color" content="#f4f0e6">
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=f2136277">
+<link rel="preload" href="assets/type-body.woff2?v=7a84ac05" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/type-display.woff2?v=2316fd79" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=d8f9a866">
 <script>document.documentElement.classList.add('js')</script>
 </head>
-<body class="strike">
-<svg width="0" height="0" aria-hidden="true" style="position:absolute">
-  <defs>
-    <filter id="bleed-s" x="-3%" y="-10%" width="106%" height="120%">
-      <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="3" result="n"/>
-      <feDisplacementMap in="SourceGraphic" in2="n" scale="0.85" xChannelSelector="R" yChannelSelector="G" result="d"/>
-      <feTurbulence type="fractalNoise" baseFrequency="0.38" numOctaves="3" seed="21" result="g"/>
-      <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.42 0 0 0 0.74" result="ga"/>
-      <feComposite in="d" in2="ga" operator="in"/>
-    </filter>
-    <filter id="bleed-m" x="-3%" y="-10%" width="106%" height="120%">
-      <feMorphology operator="dilate" radius="0.3" result="m"/>
-      <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="3" seed="5" result="n"/>
-      <feDisplacementMap in="m" in2="n" scale="1.6" xChannelSelector="R" yChannelSelector="G"/>
-    </filter>
-    <filter id="bleed-l" x="-3%" y="-10%" width="106%" height="120%">
-      <feMorphology operator="dilate" radius="0.6" result="m"/>
-      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="5" result="n"/>
-      <feDisplacementMap in="m" in2="n" scale="3.3" xChannelSelector="R" yChannelSelector="G"/>
-    </filter>
-    <filter id="stampink" x="-5%" y="-5%" width="110%" height="110%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="11" result="n"/>
-      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 1.75" result="m"/>
-      <feComposite in="SourceGraphic" in2="m" operator="in" result="t"/>
-      <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="4" result="w"/>
-      <feDisplacementMap in="t" in2="w" scale="2.5"/>
-    </filter>
-  </defs>
-</svg>
+<body>
 <div class="paper">
   <img class="seal corner wax" src="assets/wax-corner.webp?v=e261ce55" width="520" height="530" alt="Wax seal: Aryan Kumar, Gurgaon, 6/8/2009" draggable="false">
   <main class="ink cover">
-    <p class="meta enter">Portfolio · 2026<br><a href="assets/Aryan_Kumar_CV.pdf?v=1ca8995f" target="_blank" rel="noopener" aria-label="स्ववृत्त, Resume PDF"><img src="assets/svavritt.svg" alt=""> · Resume PDF<svg class="arr ext" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 9 L9 1 M2.6 1 H9 V7.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><br>Gurgaon · India</p>
-    <h1 class="strike-l" id="name" aria-label="Aryan Kumar.">Aryan Kumar.</h1>
+    <p class="meta enter">Portfolio · 2026<br><a href="assets/Aryan_Kumar_CV.pdf?v=1ca8995f" target="_blank" rel="noopener" aria-label="स्ववृत्त, Resume PDF"><img src="assets/svavritt.svg" alt=""> · Resume PDF<i class="arr ext" aria-hidden="true"></i></a><br>Gurgaon · India</p>
+    <h1 id="name" aria-label="Aryan Kumar.">Aryan Kumar.</h1>
     <p class="year enter">2026</p>
   </main>
   <div class="ink vol enter">
-    <p class="big strike-l">Volume One</p>
+    <p class="big">Volume One</p>
     <nav class="contents" aria-label="Contents"><a href="#quantum">Quantum Science</a> <span aria-hidden="true">·</span> <a href="#entrepreneurship">Entrepreneurship</a> <span aria-hidden="true">·</span> <a href="#space">Space</a> <span aria-hidden="true">·</span> <a href="#building">Engineering</a> <span aria-hidden="true">·</span> <a href="#hackathons">Hackathons</a> <span aria-hidden="true">·</span> <a href="#beyond">Sport and Service</a> <span aria-hidden="true">·</span> <a href="#tools">Skills</a> <span aria-hidden="true">·</span> <a href="#now">Now</a> <span aria-hidden="true">·</span> <a href="#write">Write</a></nav>
   </div>
-  <div class="light" aria-hidden="true" style="background:linear-gradient(118deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.14) 22%,rgba(0,0,0,.035) 41%,rgba(255,255,255,.1) 63%,rgba(0,0,0,.045) 86%);mix-blend-mode:soft-light"></div>
-  <div class="light" aria-hidden="true" style="background:radial-gradient(ellipse 65% 70% at 74% 26%,rgba(255,238,206,.55),rgba(255,238,206,0) 62%);mix-blend-mode:soft-light"></div>
-  <div class="light" aria-hidden="true" style="background:radial-gradient(ellipse 115% 105% at 70% 30%,rgba(0,0,0,0) 48%,rgba(74,62,44,.11) 100%);mix-blend-mode:multiply"></div>
-  <a class="ink down enter" href="#record"><svg class="dn" width="9" height="11" viewBox="0 0 10 12" aria-hidden="true"><path d="M5 1 V10.5 M1.5 7 L5 10.5 L8.5 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Scroll to read the record</span><svg class="dn" width="9" height="11" viewBox="0 0 10 12" aria-hidden="true"><path d="M5 1 V10.5 M1.5 7 L5 10.5 L8.5 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <a class="ink down enter" href="#record"><i class="dn" aria-hidden="true"></i><span>Scroll to read the record</span><i class="dn" aria-hidden="true"></i></a>
 </div>
 
 <div class="record" id="record">
@@ -84,27 +52,27 @@
   <section class="sec rv" id="quantum" aria-labelledby="h-quantum">
     <h2 id="h-quantum">Quantum Science</h2>
     <ul class="items">
-      <li class="item rv" id="qip"><div class="ih"><a class="t" href="work/zne-paper/">QIP 2027<svg class="arr nxt" viewBox="0 0 12 10" aria-hidden="true"><path d="M1 5 H10.5 M7 1.5 L10.5 5 L7 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span class="r">Paper accepted</span></div><p>My sole author paper on “When Can Zero-Noise Extrapolation Be Trusted?” is accepted for presentation at National University of Singapore in February 2027. This paper reflects my work at high school level.</p><p>QIP (Quantum Information Processing) is the #1 international conference in the field. Today’s quantum computers make errors, which scientists call noise. A popular way to correct for them is to estimate what the answer would have been with no noise at all. My paper shows when that estimate can be believed, and when it should be refused.</p><p>The paper also won the Best Paper Award of the Indian Association of Physics Teachers (IAPT) and was a national finalist in Physics at the IRIS National Fair, a science fair for school students. <a href="https://arxiv.org/abs/2610.28705" target="_blank" rel="noopener">Read the paper on arXiv<svg class="arr ext" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 9 L9 1 M2.6 1 H9 V7.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p></li>
+      <li class="item rv" id="qip"><div class="ih"><a class="t" href="work/zne-paper/">QIP 2027<i class="arr nxt" aria-hidden="true"></i></a><span class="r">Paper accepted</span></div><p>My sole author paper on “When Can Zero-Noise Extrapolation Be Trusted?” is accepted for presentation at National University of Singapore in February 2027. This paper reflects my work at high school level.</p><p>QIP (Quantum Information Processing) is the #1 international conference in the field. Today’s quantum computers make errors, which scientists call noise. A popular way to correct for them is to estimate what the answer would have been with no noise at all. My paper shows when that estimate can be believed, and when it should be refused.</p><p>The paper also won the Best Paper Award of the Indian Association of Physics Teachers (IAPT) and was a national finalist in Physics at the IRIS National Fair, a science fair for school students. <a href="https://arxiv.org/abs/2610.28705" target="_blank" rel="noopener">Read the paper on arXiv<i class="arr ext" aria-hidden="true"></i></a></p></li>
       <li class="item rv" id="gqmc"><div class="ih"><span class="t">Global Quantum Mechanics Challenge</span><span class="r">Silver Honour</span></div><p>An international competition in quantum mechanics, the physics of atoms and particles. Students compete individually and online, through a qualification round, a semi-final and a final exam. I received a Silver Honour, out of 4,500 participants worldwide.</p></li>
-      <li class="item rv" id="pathways"><div class="ih"><span class="t">Pathways to Quantum: Global Industry Challenge</span><span class="r">Selected for the cohort</span></div><p>A global high school competition on putting quantum computing to practical use. I was selected with a proposal to use quantum computers for climate and weather forecasting. <a href="https://www.pqic.org/pathways-challenge" target="_blank" rel="noopener">pqic.org<svg class="arr ext" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 9 L9 1 M2.6 1 H9 V7.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p></li>
-      <li class="item rv" id="qgss"><div class="ih"><span class="t">IBM Qiskit Global Summer School 2026</span><span class="r">Quantum Excellence certificate</span></div><p>A free two-week online school run by IBM on programming quantum computers with Qiskit, IBM’s own software. It has lectures, lab exercises and live sessions with IBM’s experts. I earned the advanced certificate. <a href="https://www.ibm.com/quantum/blog/qiskit-summer-school-2026" target="_blank" rel="noopener">IBM Quantum<svg class="arr ext" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 9 L9 1 M2.6 1 H9 V7.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p></li>
-      <li class="item rv" id="stanford"><div class="ih"><span class="t">Stanford Quantum High School</span><span class="r">Graduate</span></div><p>A course by the Stanford Quantum Computing Association that teaches high school students how quantum computers work and how to write programs for them. <a href="https://qc.stanford.edu/sqhs" target="_blank" rel="noopener">qc.stanford.edu<svg class="arr ext" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 9 L9 1 M2.6 1 H9 V7.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p></li>
-      <li class="item rv" id="bl4s"><div class="ih"><span class="t">CERN Beamline for Schools</span><span class="r">Simulations</span></div><p>CERN, the European particle physics laboratory, invites teams of high school students to propose an experiment for one of its particle beams. For our team’s entry, I ran the computer simulations of how the particles would behave, using a program called Geant4. <a href="https://beamlineforschools.cern/" target="_blank" rel="noopener">beamlineforschools.cern<svg class="arr ext" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 9 L9 1 M2.6 1 H9 V7.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p></li>
+      <li class="item rv" id="pathways"><div class="ih"><span class="t">Pathways to Quantum: Global Industry Challenge</span><span class="r">Selected for the cohort</span></div><p>A global high school competition on putting quantum computing to practical use. I was selected with a proposal to use quantum computers for climate and weather forecasting. <a href="https://www.pqic.org/pathways-challenge" target="_blank" rel="noopener">pqic.org<i class="arr ext" aria-hidden="true"></i></a></p></li>
+      <li class="item rv" id="qgss"><div class="ih"><span class="t">IBM Qiskit Global Summer School 2026</span><span class="r">Quantum Excellence certificate</span></div><p>A free two-week online school run by IBM on programming quantum computers with Qiskit, IBM’s own software. It has lectures, lab exercises and live sessions with IBM’s experts. I earned the advanced certificate. <a href="https://www.ibm.com/quantum/blog/qiskit-summer-school-2026" target="_blank" rel="noopener">IBM Quantum<i class="arr ext" aria-hidden="true"></i></a></p></li>
+      <li class="item rv" id="stanford"><div class="ih"><span class="t">Stanford Quantum High School</span><span class="r">Graduate</span></div><p>A course by the Stanford Quantum Computing Association that teaches high school students how quantum computers work and how to write programs for them. <a href="https://qc.stanford.edu/sqhs" target="_blank" rel="noopener">qc.stanford.edu<i class="arr ext" aria-hidden="true"></i></a></p></li>
+      <li class="item rv" id="bl4s"><div class="ih"><span class="t">CERN Beamline for Schools</span><span class="r">Simulations</span></div><p>CERN, the European particle physics laboratory, invites teams of high school students to propose an experiment for one of its particle beams. For our team’s entry, I ran the computer simulations of how the particles would behave, using a program called Geant4. <a href="https://beamlineforschools.cern/" target="_blank" rel="noopener">beamlineforschools.cern<i class="arr ext" aria-hidden="true"></i></a></p></li>
     </ul>
   </section>
 
   <section class="sec rv" id="entrepreneurship" aria-labelledby="h-entrepreneurship">
     <h2 id="h-entrepreneurship">Entrepreneurial Journey</h2>
     <ul class="items">
-      <li class="item rv" id="cathartic"><div class="ih"><a class="t" href="work/cathartic/">Cathartic<svg class="arr nxt" viewBox="0 0 12 10" aria-hidden="true"><path d="M1 5 H10.5 M7 1.5 L10.5 5 L7 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span class="r">Founder and developer</span></div><p>An app that gets people in Gurgaon’s housing societies to pick up litter. You photograph a piece of litter where it lies, carry it to a registered drop point and photograph it going in. The app checks the two photos and gives you coins to spend on rewards at partner cafés.</p><p>I am building it in partnership with Garbage Free India. The app is built, and I have applied for grants. <a href="https://aryankumar.in/cathartic/" target="_blank" rel="noopener">Visit the site<svg class="arr ext" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 9 L9 1 M2.6 1 H9 V7.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p></li>
-      <li class="item rv" id="green-groove"><div class="ih"><a class="t" href="work/green-groove/">Green Groove<svg class="arr nxt" viewBox="0 0 12 10" aria-hidden="true"><path d="M1 5 H10.5 M7 1.5 L10.5 5 L7 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span class="r">Co-founder</span></div><p>A shopping system that removes the checkout queue. Each shopper wears an electronic wristband, and sensors in the shelves notice what they pick up or put back. The bill adds itself up in a live cart as they shop, so they can simply walk out.</p><p>It is supported by a Rs. 50,000 PRAYAAS research grant from NCERT, India’s National Council of Educational Research and Training, and mentored through IIT Delhi. It has earned about $2,000 so far. <a href="https://sushxnthd.github.io/greengroove/" target="_blank" rel="noopener">Visit the project site<svg class="arr ext" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 9 L9 1 M2.6 1 H9 V7.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p></li>
+      <li class="item rv" id="cathartic"><div class="ih"><a class="t" href="work/cathartic/">Cathartic<i class="arr nxt" aria-hidden="true"></i></a><span class="r">Founder and developer</span></div><p>An app that gets people in Gurgaon’s housing societies to pick up litter. You photograph a piece of litter where it lies, carry it to a registered drop point and photograph it going in. The app checks the two photos and gives you coins to spend on rewards at partner cafés.</p><p>I am building it in partnership with Garbage Free India. The app is built, and I have applied for grants. <a href="https://aryankumar.in/cathartic/" target="_blank" rel="noopener">Visit the site<i class="arr ext" aria-hidden="true"></i></a></p></li>
+      <li class="item rv" id="green-groove"><div class="ih"><a class="t" href="work/green-groove/">Green Groove<i class="arr nxt" aria-hidden="true"></i></a><span class="r">Co-founder</span></div><p>A shopping system that removes the checkout queue. Each shopper wears an electronic wristband, and sensors in the shelves notice what they pick up or put back. The bill adds itself up in a live cart as they shop, so they can simply walk out.</p><p>It is supported by a Rs. 50,000 PRAYAAS research grant from NCERT, India’s National Council of Educational Research and Training, and mentored through IIT Delhi. It has earned about $2,000 so far. <a href="https://sushxnthd.github.io/greengroove/" target="_blank" rel="noopener">Visit the project site<i class="arr ext" aria-hidden="true"></i></a></p></li>
     </ul>
   </section>
 
   <section class="sec rv" id="space" aria-labelledby="h-space">
     <h2 id="h-space">Space</h2>
     <ul class="items">
-      <li class="item rv" id="cygna"><div class="ih"><a class="t" href="work/cygna/">Cygna Space Society<svg class="arr nxt" viewBox="0 0 12 10" aria-hidden="true"><path d="M1 5 H10.5 M7 1.5 L10.5 5 L7 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span class="r">Head of Engineering</span></div><p>My school’s space club. I lead the engineering and 3D design of our space settlements: detailed plans for places where people could live and work in space.</p></li>
+      <li class="item rv" id="cygna"><div class="ih"><a class="t" href="work/cygna/">Cygna Space Society<i class="arr nxt" aria-hidden="true"></i></a><span class="r">Head of Engineering</span></div><p>My school’s space club. I lead the engineering and 3D design of our space settlements: detailed plans for places where people could live and work in space.</p></li>
       <li class="item rv" id="inssdc"><div class="ih"><span class="t">Indian National Space Settlement Design Competition</span><span class="r">Winners</span></div><p>The national round (INSSDC), in which student teams design a complete space settlement. I was Head of Structures on our team, responsible for the design of the settlement’s structure.</p></li>
       <li class="item rv" id="arssdc"><div class="ih"><span class="t">Asian Regional Space Settlement Design Competition</span><span class="r">Runners-up</span></div><p>The Asian round (ARSSDC) of the same competition, with the same team.</p></li>
       <li class="item rv" id="issdc"><div class="ih"><span class="t">International Space Settlement Design Competition</span><span class="r">Qualified for the final</span></div><p>The world final (ISSDC). Our team qualified, but my visa was rejected, so I could not travel to compete.</p></li>
@@ -115,8 +83,8 @@
   <section class="sec rv" id="building" aria-labelledby="h-building">
     <h2 id="h-building">Engineering and Design</h2>
     <ul class="items">
-      <li class="item rv" id="viteza"><div class="ih"><a class="t" href="work/viteza/">Viteza<svg class="arr nxt" viewBox="0 0 12 10" aria-hidden="true"><path d="M1 5 H10.5 M7 1.5 L10.5 5 L7 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span class="r">14th in India, out of 500+ teams</span></div><p>Our team in STEM Racing (also known as F1 in Schools), a competition in which students design, build and race miniature Formula 1 cars. I design the car on a computer and simulate how air flows around it to make it faster.</p></li>
-      <li class="item rv" id="freelance"><div class="ih"><a class="t" href="work/freelance-cad/">Freelance 3D design<svg class="arr nxt" viewBox="0 0 12 10" aria-hidden="true"><path d="M1 5 H10.5 M7 1.5 L10.5 5 L7 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span class="r">Since June 2025</span></div><p>Paid work for individual clients and for creators of games on Roblox, an online gaming platform. I make 3D models, realistic images of them, and engineering designs.</p></li>
+      <li class="item rv" id="viteza"><div class="ih"><a class="t" href="work/viteza/">Viteza<i class="arr nxt" aria-hidden="true"></i></a><span class="r">14th in India, out of 500+ teams</span></div><p>Our team in STEM Racing (also known as F1 in Schools), a competition in which students design, build and race miniature Formula 1 cars. I design the car on a computer and simulate how air flows around it to make it faster.</p></li>
+      <li class="item rv" id="freelance"><div class="ih"><a class="t" href="work/freelance-cad/">Freelance 3D design<i class="arr nxt" aria-hidden="true"></i></a><span class="r">Since June 2025</span></div><p>Paid work for individual clients and for creators of games on Roblox, an online gaming platform. I make 3D models, realistic images of them, and engineering designs.</p></li>
     </ul>
   </section>
 
@@ -124,7 +92,7 @@
     <h2 id="h-hackathons">Hackathons and Competitions</h2>
     <p class="note">A hackathon is a contest in which teams build a working piece of technology against the clock. I sometimes enter alone, but mostly as a team of two with a close friend.</p>
     <ul class="items">
-      <li class="item rv" id="exun"><div class="ih"><span class="t">Exun 2024</span><span class="r">Runner-up, game development</span></div><p>The annual international technology symposium of Delhi Public School, R.K. Puram, run by its computer club, Exun Clan. We built a video game in 24 hours. <a href="https://exunclan.com/" target="_blank" rel="noopener">exunclan.com<svg class="arr ext" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 9 L9 1 M2.6 1 H9 V7.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p></li>
+      <li class="item rv" id="exun"><div class="ih"><span class="t">Exun 2024</span><span class="r">Runner-up, game development</span></div><p>The annual international technology symposium of Delhi Public School, R.K. Puram, run by its computer club, Exun Clan. We built a video game in 24 hours. <a href="https://exunclan.com/" target="_blank" rel="noopener">exunclan.com<i class="arr ext" aria-hidden="true"></i></a></p></li>
       <li class="item rv" id="vasudha"><div class="ih"><span class="t">Vasudha 2024 and 2025</span><span class="r">Winners, both years</span></div><p>The annual research and STEM competition between Amity schools, with branches from across India taking part.</p></li>
       <li class="item rv" id="flamingo"><div class="ih"><span class="t">Flamingo 2024</span><span class="r">Runners-up</span></div><p>A hackathon organised by the student chapter of the Association for Computing Machinery (ACM) at Thapar Institute of Engineering and Technology. We won a prize of Rs. 2,500.</p></li>
       <li class="item rv" id="tetrix"><div class="ih"><span class="t">Tetrix 2025</span><span class="r">Finalists</span></div><p>A hackathon organised by Delhi Technological University (DTU).</p></li>
@@ -135,8 +103,8 @@
   <section class="sec rv" id="beyond" aria-labelledby="h-beyond">
     <h2 id="h-beyond">Sport and Service</h2>
     <ul class="items">
-      <li class="item rv" id="basketball"><div class="ih"><a class="t" href="work/basketball/">School basketball<svg class="arr nxt" viewBox="0 0 12 10" aria-hidden="true"><path d="M1 5 H10.5 M7 1.5 L10.5 5 L7 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span class="r">Captain, under-19 team</span></div><p>I captain my school’s team. We came 1st in the all-India Amity Interschool League, 2nd in the Gurgaon Basketball League, and 3rd in the state-level School Games Federation of India (SGFI) tournament.</p></li>
-      <li class="item rv" id="teaching"><div class="ih"><a class="t" href="work/teaching/">Teaching children<svg class="arr nxt" viewBox="0 0 12 10" aria-hidden="true"><path d="M1 5 H10.5 M7 1.5 L10.5 5 L7 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span class="r">Since grade 9</span></div><p>I teach children from underprivileged families through two programmes: Project Prerna, my school’s service-learning programme, and Amitasha, Amity’s school for underprivileged girls. My family and I also run a weekly programme for children in a village.</p></li>
+      <li class="item rv" id="basketball"><div class="ih"><a class="t" href="work/basketball/">School basketball<i class="arr nxt" aria-hidden="true"></i></a><span class="r">Captain, under-19 team</span></div><p>I captain my school’s team. We came 1st in the all-India Amity Interschool League, 2nd in the Gurgaon Basketball League, and 3rd in the state-level School Games Federation of India (SGFI) tournament.</p></li>
+      <li class="item rv" id="teaching"><div class="ih"><a class="t" href="work/teaching/">Teaching children<i class="arr nxt" aria-hidden="true"></i></a><span class="r">Since grade 9</span></div><p>I teach children from underprivileged families through two programmes: Project Prerna, my school’s service-learning programme, and Amitasha, Amity’s school for underprivileged girls. My family and I also run a weekly programme for children in a village.</p></li>
     </ul>
   </section>
 
@@ -158,16 +126,16 @@
       <div class="signrow"><p class="type sign">Yours, Aryan</p><img class="seal letter-seal wax" src="assets/wax-letter.webp?v=252a6fee" width="520" height="543" alt="Wax seal: Aryan Kumar, Gurgaon, 6/8/2009" draggable="false"></div>
       <ul class="contact">
         <li><a href="mailto:aryankumar.dx@gmail.com">aryankumar.dx@gmail.com</a></li>
-        <li><a href="https://www.linkedin.com/in/0aryan-kumar0/" target="_blank" rel="noopener">LinkedIn<svg class="arr ext" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 9 L9 1 M2.6 1 H9 V7.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-        <li><a href="https://github.com/Aryan278" target="_blank" rel="noopener">GitHub<svg class="arr ext" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 9 L9 1 M2.6 1 H9 V7.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-        <li><a href="https://arxiv.org/abs/2610.28705" target="_blank" rel="noopener">arXiv<svg class="arr ext" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 9 L9 1 M2.6 1 H9 V7.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+        <li><a href="https://www.linkedin.com/in/0aryan-kumar0/" target="_blank" rel="noopener">LinkedIn<i class="arr ext" aria-hidden="true"></i></a></li>
+        <li><a href="https://arxiv.org/abs/2610.28705" target="_blank" rel="noopener">arXiv<i class="arr ext" aria-hidden="true"></i></a></li>
       </ul>
     </div>
   </section>
 
-  <footer class="sec foot"><span>Updated December 2026 · Gurgaon, India</span><span><a href="https://github.com/Aryan278/aryan278.github.io" target="_blank" rel="noopener">Site source<svg class="arr ext" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 9 L9 1 M2.6 1 H9 V7.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></span></footer>
+  <footer class="sec foot"><span>Updated December 2026 · Gurgaon, India</span></footer>
 </div>
-<div class="grain" aria-hidden="true"></div>
-<script src="assets/site.js?v=2271c935" defer></script>
+<div class="wear" aria-hidden="true"></div>
+<script src="assets/site.js?v=2ad92583" defer></script>
+<script src="assets/leaves.js?v=1a2aaf2c" defer></script>
 </body>
 </html>
